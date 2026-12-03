@@ -42,3 +42,47 @@
   go(0);
   start();
 })();
+
+// Floating bios on the About Us page.
+(function () {
+  var dialog = document.getElementById('bio-dialog');
+  var cards = document.querySelectorAll('.person-card');
+  if (!dialog || !cards.length) return;
+
+  // Very old browsers can't open the pop-up, so just show the bios in the page instead.
+  if (typeof dialog.showModal !== 'function') {
+    document.querySelectorAll('.bio').forEach(function (b) { b.hidden = false; });
+    return;
+  }
+
+  var photoBox = document.getElementById('bio-photo');
+  var nameBox = document.getElementById('bio-name');
+  var titleBox = document.getElementById('bio-title');
+  var bodyBox = document.getElementById('bio-body');
+
+  cards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      var person = card.closest('.person');
+      var bio = person.querySelector('.bio');
+
+      photoBox.innerHTML = card.querySelector('.photo').innerHTML;
+      nameBox.textContent = card.querySelector('.p-name').textContent;
+      titleBox.textContent = card.querySelector('.p-title').textContent;
+      bodyBox.innerHTML = bio ? bio.innerHTML : '';
+
+      document.body.classList.add('modal-open');
+      dialog.showModal();
+      dialog.querySelector('.bio-inner').scrollTop = 0;
+    });
+  });
+
+  dialog.querySelector('.bio-close').addEventListener('click', function () { dialog.close(); });
+
+  // Clicking the dimmed area outside the box closes it. Esc also closes it.
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('close', function () {
+    document.body.classList.remove('modal-open');
+  });
+})();

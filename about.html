@@ -35,52 +35,120 @@
       <p class="lead">[A short paragraph about the lab: when it started, what it studies, and who works here.]</p>
 
       <h3 id="members">Lab Members</h3>
+      <p class="hint">Select a person to read their bio.</p>
+
+      <!--
+        HOW EACH PERSON WORKS
+        Each person is one <div class="person"> block with two parts:
+          1. The card people see on the page (photo, name, title).
+          2. A hidden <div class="bio"> that pops open when the card is clicked.
+        To add someone, copy a whole <div class="person"> block and change the text.
+        To use a real photo, replace the word Photo with: <img src="images/jane.jpg" alt="Jane Doe">
+        In the links list, add or delete <li> lines for email, website, Google Scholar, LinkedIn, etc.
+      -->
 
       <div class="group-title">Principal Investigator</div>
       <div class="people">
         <div class="person">
-          <div class="photo">Photo</div>
-          <h4>[PI Name]</h4>
-          <p>Principal Investigator</p>
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">[PI Name]</span>
+            <span class="p-title">Principal Investigator</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>[Write the PI's bio here: training, research interests, and what they are working on now.]</p>
+            <p>[Optional second paragraph.]</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@berkeley.edu">Email</a></li>
+              <li><a href="#" target="_blank" rel="noopener">Website</a></li>
+              <li><a href="#" target="_blank" rel="noopener">Google Scholar</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="group-title">Project Coordinator</div>
       <div class="people">
         <div class="person">
-          <div class="photo">Photo</div>
-          <h4>[Project Coordinator Name]</h4>
-          <p>Project Coordinator</p>
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">[Project Coordinator Name]</span>
+            <span class="p-title">Project Coordinator</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>[Write the bio here.]</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@berkeley.edu">Email</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="group-title">Lab Manager</div>
       <div class="people">
         <div class="person">
-          <div class="photo">Photo</div>
-          <h4>[Lab Manager Name]</h4>
-          <p>Lab Manager</p>
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">[Lab Manager Name]</span>
+            <span class="p-title">Lab Manager</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>[Write the bio here.]</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@berkeley.edu">Email</a></li>
+            </ul>
+          </div>
         </div>
       </div>
 
       <div class="group-title">Research Assistants</div>
       <div class="people">
         <div class="person">
-          <div class="photo">Photo</div>
-          <h4>[RA Name]</h4>
-          <p>Research Assistant</p>
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">[RA Name]</span>
+            <span class="p-title">Research Assistant</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>[Write the bio here: major, year, research interests, and what they do in the lab.]</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@berkeley.edu">Email</a></li>
+            </ul>
+          </div>
         </div>
         <div class="person">
-          <div class="photo">Photo</div>
-          <h4>[RA Name]</h4>
-          <p>Research Assistant</p>
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">[RA Name]</span>
+            <span class="p-title">Research Assistant</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>[Write the bio here.]</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@berkeley.edu">Email</a></li>
+            </ul>
+          </div>
         </div>
         <div class="person">
-          <div class="photo">Photo</div>
-          <h4>[RA Name]</h4>
-          <p>Research Assistant</p>
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">[RA Name]</span>
+            <span class="p-title">Research Assistant</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>[Write the bio here.]</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@berkeley.edu">Email</a></li>
+            </ul>
+          </div>
         </div>
-        <!-- To add another RA: copy one <div class="person"> block and paste it here. -->
+        <!-- To add another RA: copy one whole <div class="person"> block and paste it here. -->
       </div>
     </div>
   </section>
@@ -104,5 +172,21 @@
     </div>
   </footer>
 
+  <!-- The floating bio box. The script fills it in when a card is clicked; you don't edit this. -->
+  <dialog class="bio-dialog" id="bio-dialog" aria-labelledby="bio-name">
+    <div class="bio-inner">
+      <button type="button" class="bio-close" aria-label="Close bio">&times;</button>
+      <div class="bio-head">
+        <div class="bio-photo" id="bio-photo"></div>
+        <div>
+          <h3 id="bio-name"></h3>
+          <p class="bio-title" id="bio-title"></p>
+        </div>
+      </div>
+      <div class="bio-body" id="bio-body"></div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>

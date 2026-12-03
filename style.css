@@ -111,6 +111,64 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--teal-dark); }
 .alumni li { padding: 7px 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
 .alumni span { color: var(--muted); font-size: .92rem; }
 
+/* Clickable people cards + floating bio box */
+.hint { color: var(--muted); margin: 0 0 4px; font-size: .95rem; }
+.person-card {
+  display: block; width: 100%; margin: 0; padding: 0; border: 0;
+  background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+}
+.person-card .photo { transition: transform .15s ease, box-shadow .15s ease; }
+.person-card:hover .photo, .person-card:focus-visible .photo {
+  transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.18);
+}
+.person-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; border-radius: 12px; }
+.p-name { display: block; font-weight: 600; font-size: 1.02rem; }
+.p-title { display: block; color: var(--muted); font-size: .92rem; }
+.p-more { display: block; color: var(--teal); font-size: .85rem; margin-top: 4px; }
+.person-card:hover .p-more { text-decoration: underline; }
+
+body.modal-open { overflow: hidden; }
+.bio-dialog {
+  border: 0; padding: 0; border-radius: 16px; background: var(--card); color: var(--ink);
+  width: min(620px, calc(100% - 32px));
+  max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.35);
+}
+.bio-dialog::backdrop { background: rgba(21, 71, 68, .55); }
+.bio-dialog[open] { animation: bio-in .18s ease-out; }
+@keyframes bio-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.bio-inner { position: relative; padding: 26px; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; }
+.bio-close {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+  border: 0; border-radius: 50%; background: #efe9dc; color: var(--ink);
+  font-size: 1.5rem; line-height: 1; cursor: pointer;
+}
+.bio-close:hover { background: #e2d9c5; }
+.bio-head { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; padding-right: 36px; }
+.bio-photo {
+  flex: 0 0 112px; width: 112px; height: 112px; border-radius: 12px; background: #d9d2c3;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: .8rem; overflow: hidden;
+}
+.bio-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bio-dialog h3 { margin: 0; font-size: 1.35rem; }
+.bio-title { margin: 2px 0 0; color: var(--muted); }
+.bio-body p { margin: 0 0 12px; }
+.bio-links { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.bio-links a {
+  display: inline-block; padding: 6px 14px; border: 1px solid var(--teal);
+  border-radius: 999px; text-decoration: none; font-size: .92rem;
+}
+.bio-links a:hover { background: var(--teal); color: #fff; }
+@media (max-width: 480px) {
+  .bio-head { flex-direction: column; align-items: flex-start; }
+  .bio-photo { flex-basis: 96px; width: 96px; height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bio-dialog[open] { animation: none; }
+  .person-card .photo { transition: none; }
+}
+
 /* ---------- Our Work ---------- */
 .video-box { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #1b2427; }
 .video-box iframe, .video-box video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
