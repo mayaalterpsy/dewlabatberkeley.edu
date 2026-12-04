@@ -1,12 +1,18 @@
+/* =====================================================================
+   SITE COLORS - change a color here and it updates on every page.
+   Each color is a 6-character code starting with # (a "hex code").
+   To find one, search "color picker" online, pick a shade, copy its code.
+   ===================================================================== */
 :root {
-  --ink: #11151c;
-  --muted: #4f5b6b;
-  --navy: #002676;
-  --navy-dark: #010133;
-  --gold: #FDB515;
-  --cream: #ffffff;
-  --card: #ffffff;
-  --line: #dfe3ea;
+  --navy: #002676;       /* Berkeley Blue: page headers, Donate section, buttons, links */
+  --navy-dark: #010133;  /* Darker blue: the menu bar across the top, headings */
+  --gold: #FDB515;       /* California Gold: highlighted menu tab, Donate button, accents */
+  --cream: #FBF8F1;      /* Main page background (a very light warm beige) */
+  --tint: #F3EEE3;       /* Alternating section background (slightly deeper beige) */
+  --card: #FFFEFA;       /* Boxes: article cards, thanks cards, and the bio pop-up */
+  --ink: #11151c;        /* Main text (near-black) */
+  --muted: #4f5b6b;      /* Softer gray text: captions, job titles */
+  --line: #e4ddd0;       /* Thin divider lines and borders */
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -46,7 +52,7 @@ img { max-width: 100%; }
 .page-head h1 { margin: 0 0 6px; font-size: 2.1rem; line-height: 1.2; }
 .page-head p { margin: 0; opacity: .9; max-width: 640px; }
 section { padding: 46px 0; }
-section.tint { background: #F2F2F2; }
+section.tint { background: var(--tint); }
 h2 { margin: 0 0 8px; font-size: 1.6rem; color: var(--navy-dark); }
 h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 720px; margin-top: 0; }
@@ -88,7 +94,7 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 .arrow:hover { background: rgba(0,0,0,.7); }
 .arrow.prev { left: 12px; }
 .arrow.next { right: 12px; }
-.dots { display: flex; justify-content: center; gap: 8px; padding: 12px; background: #F2F2F2; }
+.dots { display: flex; justify-content: center; gap: 8px; padding: 12px; background: var(--tint); }
 .dot { width: 11px; height: 11px; border-radius: 50%; border: 0; background: #b3bccd; cursor: pointer; padding: 0; }
 .dot.active { background: var(--navy); }
 
