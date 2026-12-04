@@ -110,7 +110,7 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
   display: flex; align-items: center; justify-content: center;
   color: var(--muted); font-size: .85rem; overflow: hidden; margin-bottom: 10px;
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
 .person h4 { margin: 0; font-size: 1.02rem; }
 .person p { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
 .alumni { list-style: none; padding: 0; margin: 0; columns: 2 260px; column-gap: 28px; }
@@ -156,7 +156,7 @@ body.modal-open { overflow: hidden; }
   display: flex; align-items: center; justify-content: center;
   color: var(--muted); font-size: .8rem; overflow: hidden;
 }
-.bio-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bio-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
 .bio-dialog h3 { margin: 0; font-size: 1.35rem; }
 .bio-title { margin: 2px 0 0; color: var(--muted); }
 .bio-body p { margin: 0 0 12px; }
