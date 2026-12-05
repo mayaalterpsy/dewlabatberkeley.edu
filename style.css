@@ -14,6 +14,19 @@
   --muted: #4f5b6b;      /* Softer gray text: captions, job titles */
   --line: #e4ddd0;       /* Thin divider lines and borders */
 }
+
+/* =====================================================================
+   SHAPE AND SPACING - change a number here and it updates on every page.
+   For roundness: 0px = square corners, bigger numbers = rounder corners.
+   Keep the "px" after each number and the semicolon at the end of the line.
+   ===================================================================== */
+:root {
+  --radius-button: 8px;   /* The gold Donate button (try 0px square, 8px soft, 999px pill) */
+  --radius-pill: 999px;   /* Menu tabs and the Email/Website/Scholar buttons in bios (999px = fully round) */
+  --radius-card: 12px;    /* Photos, article boxes, Thanks boxes, the Donate section, slideshow, video */
+  --radius-popup: 16px;   /* The floating bio box */
+  --space-section: 46px;  /* Empty space above and below each section of a page */
+}
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -42,7 +55,7 @@ img { max-width: 100%; }
 .menu { display: flex; flex-wrap: wrap; gap: 4px 6px; }
 .menu a {
   color: #dbe3f2; text-decoration: none; padding: 7px 14px;
-  border-radius: 999px; font-size: .95rem;
+  border-radius: var(--radius-pill); font-size: .95rem;
 }
 .menu a:hover { background: rgba(255,255,255,.14); color: #fff; }
 .menu a.current { background: var(--gold); color: #000000; font-weight: 600; }
@@ -51,7 +64,7 @@ img { max-width: 100%; }
 .page-head { background: var(--navy); color: #fff; padding: 48px 0 40px; }
 .page-head h1 { margin: 0 0 6px; font-size: 2.1rem; line-height: 1.2; }
 .page-head p { margin: 0; opacity: .9; max-width: 640px; }
-section { padding: 46px 0; }
+section { padding: var(--space-section) 0; }
 section.tint { background: var(--tint); }
 h2 { margin: 0 0 8px; font-size: 1.6rem; color: var(--navy-dark); }
 h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
@@ -65,7 +78,7 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
   font-size: 1.3rem; line-height: 1.55; color: var(--ink);
 }
 .donate-band {
-  background: var(--navy); color: #fff; border-radius: 12px;
+  background: var(--navy); color: #fff; border-radius: var(--radius-card);
   padding: 28px; display: flex; flex-wrap: wrap; gap: 16px 28px;
   align-items: center; justify-content: space-between;
 }
@@ -73,11 +86,11 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 .donate-band p { margin: 0; opacity: .92; max-width: 520px; }
 .btn {
   display: inline-block; background: var(--gold); color: #000000;
-  padding: 12px 26px; border-radius: 8px; font-weight: 700; text-decoration: none;
+  padding: 12px 26px; border-radius: var(--radius-button); font-weight: 700; text-decoration: none;
 }
 .btn:hover { background: #FFC31B; }
 
-.slideshow { position: relative; border-radius: 12px; overflow: hidden; background: #c9d0de; }
+.slideshow { position: relative; border-radius: var(--radius-card); overflow: hidden; background: #c9d0de; }
 .slides { position: relative; aspect-ratio: 16 / 9; }
 .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s ease; margin: 0; }
 .slide.active { opacity: 1; }
@@ -106,7 +119,7 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 22px; }
 .person { text-align: left; }
 .photo {
-  width: 100%; aspect-ratio: 1 / 1; border-radius: 12px; background: #dde2ec;
+  width: 100%; aspect-ratio: 1 / 1; border-radius: var(--radius-card); background: #dde2ec;
   display: flex; align-items: center; justify-content: center;
   color: var(--muted); font-size: .85rem; overflow: hidden; margin-bottom: 10px;
 }
@@ -127,7 +140,7 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 .person-card:hover .photo, .person-card:focus-visible .photo {
   transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.18);
 }
-.person-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 5px; border-radius: 12px; }
+.person-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 5px; border-radius: var(--radius-card); }
 .p-name { display: block; font-weight: 600; font-size: 1.02rem; }
 .p-title { display: block; color: var(--muted); font-size: .92rem; }
 .p-more { display: block; color: var(--navy); font-size: .85rem; margin-top: 4px; }
@@ -135,7 +148,7 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 
 body.modal-open { overflow: hidden; }
 .bio-dialog {
-  border: 0; padding: 0; border-radius: 16px; background: var(--card); color: var(--ink);
+  border: 0; padding: 0; border-radius: var(--radius-popup); background: var(--card); color: var(--ink);
   width: min(620px, calc(100% - 32px));
   max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
   box-shadow: 0 24px 60px rgba(0,0,0,.35);
@@ -152,7 +165,7 @@ body.modal-open { overflow: hidden; }
 .bio-close:hover { background: #d6dce8; }
 .bio-head { display: flex; gap: 18px; align-items: center; margin-bottom: 16px; padding-right: 36px; }
 .bio-photo {
-  flex: 0 0 112px; width: 112px; height: 112px; border-radius: 12px; background: #dde2ec;
+  flex: 0 0 112px; width: 112px; height: 112px; border-radius: var(--radius-card); background: #dde2ec;
   display: flex; align-items: center; justify-content: center;
   color: var(--muted); font-size: .8rem; overflow: hidden;
 }
@@ -163,7 +176,7 @@ body.modal-open { overflow: hidden; }
 .bio-links { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
 .bio-links a {
   display: inline-block; padding: 6px 14px; border: 1px solid var(--navy);
-  border-radius: 999px; text-decoration: none; font-size: .92rem;
+  border-radius: var(--radius-pill); text-decoration: none; font-size: .92rem;
 }
 .bio-links a:hover { background: var(--navy); color: #fff; }
 @media (max-width: 480px) {
@@ -176,13 +189,13 @@ body.modal-open { overflow: hidden; }
 }
 
 /* ---------- Our Work ---------- */
-.video-box { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000000; }
+.video-box { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-card); overflow: hidden; background: #000000; }
 .video-box iframe, .video-box video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .video-note { color: var(--muted); font-size: .9rem; margin-top: 8px; }
 .articles { list-style: none; padding: 0; margin: 0; }
 .articles li {
   display: flex; gap: 16px; align-items: flex-start; background: var(--card);
-  border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 12px;
+  border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 18px; margin-bottom: 12px;
 }
 .article-icon {
   flex: 0 0 auto; width: 46px; height: 46px; border-radius: 10px;
@@ -197,7 +210,7 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- Thanks ---------- */
 .thanks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-.thanks-card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+.thanks-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 22px; }
 .thanks-card h3 { margin-top: 0; }
 .thanks-card ul { margin: 0; padding-left: 20px; }
 .thanks-card li { margin-bottom: 6px; }
