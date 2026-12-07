@@ -90,208 +90,419 @@
 // ---------------------------------------------------------------------
 // EDIT MODE
 // Add ?edit to the end of any page address (for example about.html?edit)
-// to open a panel for adjusting corners, spacing, size, and colors.
-// Changes show only on your screen until you copy them into style.css.
-// Add ?edit=off to leave edit mode.
+// to open the edit panel: sliders for corners, spacing, sizes, text and
+// fonts, color pickers, click-to-edit text, and move/hide/shade controls
+// for page sections. Changes show only on your screen until you copy them
+// into style.css or send them to Claude. Add ?edit=off to leave edit mode.
 // ---------------------------------------------------------------------
 (function () {
-  var ON_KEY = 'dewEditMode';
-  var VAL_KEY = 'dewEditValues';
+  var KEY = { on: 'dewEditMode', vals: 'dewEditValues', text: 'dewEditText', lay: 'dewEditLayout' };
   var params = new URLSearchParams(window.location.search);
 
   var store = {
     get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} },
-    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+    del: function (k) { try { window.localStorage.removeItem(k); } catch (e) {} },
+    json: function (k) { try { return JSON.parse(window.localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
   };
 
-  if (params.get('edit') === 'off') { store.del(ON_KEY); store.del(VAL_KEY); return; }
-  if (params.has('edit')) store.set(ON_KEY, '1');
-  if (!params.has('edit') && store.get(ON_KEY) !== '1') return;
+  if (params.get('edit') === 'off') { Object.keys(KEY).forEach(function (k) { store.del(KEY[k]); }); return; }
+  if (params.has('edit')) store.set(KEY.on, '1');
+  if (!params.has('edit') && store.get(KEY.on) !== '1') return;
 
   var root = document.documentElement;
   var MAX_ROUND = 40; // slider position that means "fully round" (999px)
+  var page = window.location.pathname.split('/').pop() || 'index.html';
+
+  var FONTS = [
+    { label: 'Clean sans-serif (current)', css: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif' },
+    { label: 'Georgia (serif)', css: 'Georgia, "Times New Roman", serif' },
+    { label: 'Palatino (book style)', css: '"Palatino Linotype", Palatino, "Book Antiqua", serif' },
+    { label: 'Arial', css: 'Arial, Helvetica, sans-serif' },
+    { label: 'Trebuchet', css: '"Trebuchet MS", Helvetica, sans-serif' },
+    { label: 'Verdana (wide)', css: 'Verdana, Geneva, sans-serif' },
+    { label: 'Typewriter', css: '"Courier New", Courier, monospace' }
+  ];
+  function fontOpts(v) {
+    return FONTS.map(function (f) { var o = { label: f.label, vars: {} }; o.vars[v] = f.css; return o; });
+  }
+  function opt(label, vars) { return { label: label, vars: vars }; }
 
   var GROUPS = [
-    { title: 'Corners', items: [
+    { title: 'Corners', open: true, items: [
       { v: '--radius-button', label: 'Donate button corners', kind: 'round' },
       { v: '--radius-pill',   label: 'Menu tab and bio button corners', kind: 'round' },
-      { v: '--radius-card',   label: 'Photo, box, and slideshow corners', kind: 'round' },
+      { v: '--radius-card',   label: 'Box, slideshow, and video corners', kind: 'round' },
+      { v: '--photo-radius',  label: 'Headshot corners (all the way right = circle)', kind: 'round' },
       { v: '--radius-popup',  label: 'Bio pop-up corners', kind: 'round' }
     ]},
     { title: 'Spacing and size', items: [
-      { v: '--space-section', label: 'Space between sections', kind: 'px', min: 10, max: 120, step: 2 },
-      { v: '--content-width', label: 'Page width', kind: 'px', min: 760, max: 1400, step: 20 },
-      { v: '--photo-size',    label: 'Headshot size', kind: 'px', min: 120, max: 320, step: 10 }
+      { v: '--space-section', label: 'Space between sections', kind: 'num', unit: 'px', min: 10, max: 120, step: 2 },
+      { v: '--content-width', label: 'Page width', kind: 'num', unit: 'px', min: 760, max: 1400, step: 20 },
+      { v: '--hero-pad',      label: 'Height of the title banner', kind: 'num', unit: 'px', min: 16, max: 120, step: 2 },
+      { v: '--menu-pad',      label: 'Height of the menu bar', kind: 'num', unit: 'px', min: 4, max: 32, step: 1 },
+      { v: '--people-gap',    label: 'Space between headshots', kind: 'num', unit: 'px', min: 8, max: 60, step: 2 },
+      { v: '--card-pad',      label: 'Space inside boxes', kind: 'num', unit: 'px', min: 8, max: 56, step: 2 },
+      { v: '--rule-width',    label: 'Gold underline length', kind: 'num', unit: 'px', min: 0, max: 200, step: 4 },
+      { v: '--rule-height',   label: 'Gold underline thickness', kind: 'num', unit: 'px', min: 0, max: 12, step: 1 },
+      { v: '--quote-bar',     label: 'Gold bar beside mission statement', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
+      { v: '--card-border',   label: 'Box outline thickness', kind: 'num', unit: 'px', min: 0, max: 5, step: 1 },
+      { v: '--shadow-strength', label: 'Shadow under boxes', kind: 'num', unit: '', min: 0, max: 0.4, step: 0.02 },
+      { v: '--bio-width',     label: 'Bio pop-up width', kind: 'num', unit: 'px', min: 400, max: 900, step: 20 }
+    ]},
+    { title: 'Photos', items: [
+      { v: '--photo-size',    label: 'Headshot size', kind: 'num', unit: 'px', min: 120, max: 320, step: 10 },
+      { v: '--photo-ratio',   label: 'Headshot shape', kind: 'choice', options: [
+          opt('Square', { '--photo-ratio': '1 / 1' }), opt('Portrait (4:5)', { '--photo-ratio': '4 / 5' }),
+          opt('Tall (3:4)', { '--photo-ratio': '3 / 4' }), opt('Wide (4:3)', { '--photo-ratio': '4 / 3' })] },
+      { v: '--photo-focus',   label: 'Headshot crop (0% = top of photo, 100% = bottom)', kind: 'num', unit: '%', min: 0, max: 100, step: 5 },
+      { v: '--hover-lift',    label: 'Headshot lift when pointed at', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
+      { v: '--bio-photo-size', label: 'Headshot size in the bio pop-up', kind: 'num', unit: 'px', min: 64, max: 220, step: 4 },
+      { v: '--slide-ratio',   label: 'Slideshow shape', kind: 'choice', options: [
+          opt('Wide (16:9)', { '--slide-ratio': '16 / 9' }), opt('Standard (4:3)', { '--slide-ratio': '4 / 3' }),
+          opt('Photo (3:2)', { '--slide-ratio': '3 / 2' }), opt('Cinema (21:9)', { '--slide-ratio': '21 / 9' }),
+          opt('Square', { '--slide-ratio': '1 / 1' })] }
+    ]},
+    { title: 'Text and fonts', items: [
+      { v: '--font',          label: 'Body font', kind: 'choice', options: fontOpts('--font') },
+      { v: '--heading-font',  label: 'Heading font', kind: 'choice', options: fontOpts('--heading-font') },
+      { v: '--heading-weight', label: 'Heading boldness', kind: 'choice', options: [
+          opt('Normal', { '--heading-weight': '400' }), opt('Medium', { '--heading-weight': '600' }),
+          opt('Bold', { '--heading-weight': '700' }), opt('Extra bold', { '--heading-weight': '800' })] },
+      { v: '--font-size',     label: 'Text size (whole site)', kind: 'num', unit: 'px', min: 13, max: 22, step: 1 },
+      { v: '--line-height',   label: 'Space between lines', kind: 'num', unit: '', min: 1.2, max: 2.2, step: 0.05 },
+      { v: '--h1-size',       label: 'Page title size', kind: 'num', unit: 'rem', min: 1.4, max: 3.8, step: 0.1 },
+      { v: '--h2-size',       label: 'Section heading size', kind: 'num', unit: 'rem', min: 1.1, max: 2.8, step: 0.1 },
+      { v: '--menu-size',     label: 'Menu text size', kind: 'num', unit: 'rem', min: 0.8, max: 1.4, step: 0.05 },
+      { v: '--mission-size',  label: 'Mission statement size', kind: 'num', unit: 'rem', min: 1, max: 2.4, step: 0.05 }
+    ]},
+    { title: 'Layout', items: [
+      { v: '--menu-pos', label: 'Menu bar while scrolling', kind: 'choice', options: [
+          opt('Stays at the top', { '--menu-pos': 'sticky' }), opt('Scrolls away', { '--menu-pos': 'static' })] },
+      { v: '--head-align', label: 'Page title alignment', kind: 'choice', options: [
+          opt('Left', { '--head-align': 'left', '--head-items': 'flex-start' }),
+          opt('Centered', { '--head-align': 'center', '--head-items': 'center' })] }
     ]},
     { title: 'Colors', items: [
-      { v: '--navy',      label: 'Main blue', kind: 'color' },
-      { v: '--navy-dark', label: 'Menu bar blue', kind: 'color' },
-      { v: '--gold',      label: 'Gold', kind: 'color' },
-      { v: '--cream',     label: 'Page background', kind: 'color' },
-      { v: '--tint',      label: 'Alternating sections', kind: 'color' },
-      { v: '--card',      label: 'Boxes and pop-up', kind: 'color' }
+      { v: '--navy',       label: 'Main blue (buttons, links, article icons)', kind: 'color' },
+      { v: '--navy-dark',  label: 'Menu bar and heading blue', kind: 'color' },
+      { v: '--hero-bg',    label: 'Page title banner', kind: 'color' },
+      { v: '--band-bg',    label: 'Donate section', kind: 'color' },
+      { v: '--gold',       label: 'Gold', kind: 'color' },
+      { v: '--btn-text',   label: 'Text on gold buttons and tab', kind: 'color' },
+      { v: '--menu-text',  label: 'Menu link text', kind: 'color' },
+      { v: '--cream',      label: 'Page background', kind: 'color' },
+      { v: '--tint',       label: 'Alternating sections', kind: 'color' },
+      { v: '--card',       label: 'Boxes and pop-up', kind: 'color' },
+      { v: '--line',       label: 'Divider lines and box outlines', kind: 'color' },
+      { v: '--ink',        label: 'Main text', kind: 'color' },
+      { v: '--muted',      label: 'Softer gray text', kind: 'color' },
+      { v: '--photo-bg',   label: 'Behind headshots (placeholder)', kind: 'color' },
+      { v: '--footer-bg',  label: 'Footer background', kind: 'color' },
+      { v: '--footer-text', label: 'Footer text', kind: 'color' }
     ]}
   ];
 
-  // Remember what the site looks like before any edits (the real values in style.css).
+  // ----- remember the original page before any edits -----
   var defaults = {};
   var cs = window.getComputedStyle(root);
-  GROUPS.forEach(function (g) { g.items.forEach(function (it) {
-    defaults[it.v] = cs.getPropertyValue(it.v).trim();
-  }); });
+  GROUPS.forEach(function (g) { g.items.forEach(function (it) { defaults[it.v] = cs.getPropertyValue(it.v).trim(); }); });
 
-  var current = {};
-  try { current = JSON.parse(store.get(VAL_KEY) || '{}') || {}; } catch (e) { current = {}; }
+  var textEls = Array.prototype.slice.call(document.querySelectorAll(
+    'h1,h2,h3,h4,p,li,blockquote,figcaption,.logo,.menu a,.btn,footer .wrap'
+  )).filter(function (e) {
+    return e.children.length === 0 && e.textContent.trim() && !e.closest('button,.edit-panel,dialog,.bio');
+  });
+  var textOrig = textEls.map(function (e) { return e.textContent; });
+
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section'));
+  var secNames = sections.map(function (s) {
+    var h = s.querySelector('h2');
+    return (h ? h.textContent : s.id || 'Section').trim();
+  });
+  var tintOrig = sections.map(function (s) { return s.classList.contains('tint'); });
+  var secParent = sections.length ? sections[0].parentNode : null;
+  var secAnchor = sections.length ? sections[sections.length - 1].nextSibling : null;
+
+  // ----- saved edits -----
+  var current = store.json(KEY.vals);
+  var texts = store.json(KEY.text);   // { page: { index: {o: original, n: new} } }
+  var lays = store.json(KEY.lay);     // { page: { names, order, hidden, tint } }
+  texts[page] = texts[page] || {};
+  var lay = lays[page];
+  if (!lay || !lay.order || lay.order.length !== sections.length) {
+    lay = lays[page] = { names: secNames, order: sections.map(function (_, i) { return i; }), hidden: [], tint: tintOrig.slice() };
+  }
+  lay.names = secNames;
+
+  function saveVals() { store.set(KEY.vals, JSON.stringify(current)); }
+  function saveText() { store.set(KEY.text, JSON.stringify(texts)); }
+  function saveLay() { store.set(KEY.lay, JSON.stringify(lays)); }
 
   function apply(name, value) { root.style.setProperty(name, value); }
-  function save() { store.set(VAL_KEY, JSON.stringify(current)); }
-  function valueOf(name) { return current[name] !== undefined ? current[name] : defaults[name]; }
-
   Object.keys(current).forEach(function (k) { apply(k, current[k]); });
 
-  // ----- build the panel -----
-  var panel = document.createElement('div');
-  panel.className = 'edit-panel';
+  Object.keys(texts[page]).forEach(function (i) {
+    var rec = texts[page][i], el = textEls[i];
+    if (el && rec && el.textContent.trim() === String(rec.o).trim()) el.textContent = rec.n;
+  });
+
+  function applyLayout() {
+    order_reinsert();
+    sections.forEach(function (s, i) {
+      s.classList.toggle('edit-hidden', lay.hidden.indexOf(i) !== -1);
+      s.classList.toggle('tint', !!lay.tint[i]);
+    });
+  }
+  function order_reinsert() {
+    if (!secParent) return;
+    lay.order.forEach(function (idx) { secParent.insertBefore(sections[idx], secAnchor); });
+  }
+  applyLayout();
+
+  // ----- panel -----
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function norm(s) { return String(s).replace(/["'\s]/g, '').toLowerCase(); }
+
+  var panel = el('div', 'edit-panel');
   panel.setAttribute('role', 'region');
   panel.setAttribute('aria-label', 'Edit mode');
-
-  var head = document.createElement('div');
-  head.className = 'edit-head';
-  head.innerHTML = '<strong>Edit mode</strong>';
-  var toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.textContent = 'Hide';
+  var head = el('div', 'edit-head');
+  head.appendChild(el('strong', '', 'Edit mode'));
+  var toggle = el('button', '', 'Hide'); toggle.type = 'button';
   head.appendChild(toggle);
   panel.appendChild(head);
 
-  var body = document.createElement('div');
-  body.className = 'edit-body';
-  body.innerHTML = '<p class="edit-note">Changes show only on your screen. When you like the result, choose <b>Copy settings</b> and paste them over the matching lines at the top of <b>style.css</b> (or send them to Claude).</p>';
+  var body = el('div', 'edit-body');
+  var note = el('p', 'edit-note');
+  note.innerHTML = 'Changes show only on your screen. When you like the result, press <b>Copy all changes</b> and send them to Claude (or paste the style part at the very bottom of <b>style.css</b>).';
+  body.appendChild(note);
   panel.appendChild(body);
 
-  var controls = {}; // name -> { input, out, item }
+  // This-page tools
+  var tools = el('div', 'edit-tools');
+  var textBtn = el('button', '', 'Edit text on this page'); textBtn.type = 'button';
+  var secBtn = el('button', '', 'Move, hide, or shade sections'); secBtn.type = 'button';
+  tools.appendChild(textBtn); tools.appendChild(secBtn);
+  body.appendChild(el('div', 'edit-group', 'This page'));
+  body.appendChild(tools);
+  var toolNote = el('p', 'edit-note', 'Text editing covers headings, paragraphs, list items, buttons, and the footer. Names, titles, and bios in the About pop-ups are edited in about.html.');
+  body.appendChild(toolNote);
 
+  var controls = {};
   function labelFor(it, raw) {
     if (it.kind === 'round') return parseFloat(raw) >= MAX_ROUND ? 'fully round' : parseFloat(raw) + 'px';
-    if (it.kind === 'px') return parseFloat(raw) + 'px';
+    if (it.kind === 'num') return parseFloat(raw) + it.unit;
     return String(raw).toUpperCase();
   }
   function cssFor(it, input) {
     if (it.kind === 'round') return parseFloat(input.value) >= MAX_ROUND ? '999px' : input.value + 'px';
-    if (it.kind === 'px') return input.value + 'px';
+    if (it.kind === 'num') return input.value + it.unit;
     return input.value;
   }
   function setInput(it, input, cssValue) {
     if (it.kind === 'round') input.value = Math.min(MAX_ROUND, parseFloat(cssValue));
-    else if (it.kind === 'px') input.value = parseFloat(cssValue);
-    else input.value = cssValue;
+    else if (it.kind === 'num') input.value = parseFloat(cssValue);
+    else if (it.kind === 'choice') {
+      var found = '';
+      it.options.forEach(function (o, i) { if (norm(o.vars[it.v]) === norm(cssValue)) found = String(i); });
+      if (found === '') {
+        if (!input.querySelector('option[value="x"]')) {
+          var extra = document.createElement('option'); extra.value = 'x'; extra.textContent = 'Current setting';
+          input.insertBefore(extra, input.firstChild);
+        }
+        found = 'x';
+      }
+      input.value = found;
+    } else {
+      var hex = /^#[0-9a-f]{6}$/i.test(cssValue) ? cssValue : '#000000';
+      input.value = hex;
+    }
   }
+  function valueOf(it) { return current[it.v] !== undefined ? current[it.v] : defaults[it.v]; }
 
   GROUPS.forEach(function (g) {
-    var title = document.createElement('div');
-    title.className = 'edit-group';
-    title.textContent = g.title;
-    body.appendChild(title);
-
+    var det = el('details', 'edit-details');
+    if (g.open) det.open = true;
+    det.appendChild(el('summary', '', g.title));
     g.items.forEach(function (it) {
-      var row = document.createElement('div');
-      row.className = 'edit-row';
-      var id = 'edit' + it.v.replace(/[^a-z]/g, '');
-      var label = document.createElement('label');
-      label.setAttribute('for', id);
-      label.textContent = it.label;
-      var out = document.createElement('output');
-      var input = document.createElement('input');
-      input.id = id;
+      var row = el('div', 'edit-row');
+      var id = 'edit' + it.v.replace(/[^a-z0-9]/gi, '');
+      var label = el('label', '', it.label); label.setAttribute('for', id);
+      var out = el('output');
+      var input;
       if (it.kind === 'color') {
-        input.type = 'color';
+        input = el('input'); input.type = 'color';
+      } else if (it.kind === 'choice') {
+        input = el('select');
+        it.options.forEach(function (o, i) { var op = document.createElement('option'); op.value = String(i); op.textContent = o.label; input.appendChild(op); });
       } else {
-        input.type = 'range';
+        input = el('input'); input.type = 'range';
         input.min = it.kind === 'round' ? 0 : it.min;
         input.max = it.kind === 'round' ? MAX_ROUND : it.max;
         input.step = it.step || 1;
       }
-      setInput(it, input, valueOf(it.v));
-      out.textContent = labelFor(it, input.value);
+      input.id = id;
+      setInput(it, input, valueOf(it));
+      out.textContent = it.kind === 'choice' ? '' : labelFor(it, input.value);
       input.addEventListener('input', function () {
-        var css = cssFor(it, input);
-        current[it.v] = css;
-        apply(it.v, css);
-        out.textContent = labelFor(it, input.value);
-        save();
+        if (it.kind === 'choice') {
+          if (input.value === 'x') return;
+          var o = it.options[+input.value];
+          Object.keys(o.vars).forEach(function (k) { current[k] = o.vars[k]; apply(k, o.vars[k]); });
+        } else {
+          var css = cssFor(it, input);
+          current[it.v] = css; apply(it.v, css);
+          out.textContent = labelFor(it, input.value);
+        }
+        saveVals();
       });
       row.appendChild(label);
-      if (it.kind === 'color') { row.appendChild(input); } else { row.appendChild(out); row.appendChild(input); }
-      body.appendChild(row);
+      if (it.kind === 'color') { row.appendChild(input); }
+      else if (it.kind === 'choice') { input.className = 'edit-select'; row.appendChild(input); }
+      else { row.appendChild(out); row.appendChild(input); }
+      det.appendChild(row);
       controls[it.v] = { input: input, out: out, item: it };
     });
+    body.appendChild(det);
   });
 
   // ----- buttons -----
-  var actions = document.createElement('div');
-  actions.className = 'edit-actions';
-  var copyBtn = document.createElement('button');
-  copyBtn.type = 'button'; copyBtn.className = 'primary'; copyBtn.textContent = 'Copy settings';
-  var resetBtn = document.createElement('button');
-  resetBtn.type = 'button'; resetBtn.textContent = 'Reset';
-  var exitBtn = document.createElement('button');
-  exitBtn.type = 'button'; exitBtn.textContent = 'Exit edit mode';
+  var actions = el('div', 'edit-actions');
+  var copyBtn = el('button', 'primary', 'Copy all changes'); copyBtn.type = 'button';
+  var resetBtn = el('button', '', 'Reset everything'); resetBtn.type = 'button';
+  var exitBtn = el('button', '', 'Exit edit mode'); exitBtn.type = 'button';
   actions.appendChild(copyBtn); actions.appendChild(resetBtn); actions.appendChild(exitBtn);
   body.appendChild(actions);
-
-  var status = document.createElement('p');
-  status.className = 'edit-status';
-  status.setAttribute('aria-live', 'polite');
+  var status = el('p', 'edit-status'); status.setAttribute('aria-live', 'polite');
   body.appendChild(status);
-
-  var code = document.createElement('textarea');
-  code.className = 'edit-code';
-  code.readOnly = true;
-  code.hidden = true;
+  var code = el('textarea', 'edit-code'); code.readOnly = true; code.hidden = true;
   body.appendChild(code);
 
-  function settingsText() {
-    var lines = [':root {'];
-    GROUPS.forEach(function (g) { g.items.forEach(function (it) {
-      lines.push('  ' + it.v + ': ' + valueOf(it.v) + ';');
-    }); });
-    lines.push('}');
-    return lines.join('\n');
+  // ----- click-to-edit text -----
+  var textOn = false;
+  function onTextInput(e) {
+    var i = textEls.indexOf(e.target);
+    if (i < 0) return;
+    var now = e.target.textContent;
+    if (now.trim() === textOrig[i].trim()) delete texts[page][i];
+    else texts[page][i] = { o: textOrig[i], n: now };
+    saveText();
   }
+  function onTextKey(e) { if (e.key === 'Enter' && textEls.indexOf(e.target) >= 0) { e.preventDefault(); e.target.blur(); } }
+  function onTextClick(e) { if (e.target.closest && e.target.closest('a') && !e.target.closest('.edit-panel')) e.preventDefault(); }
+  function setTextMode(on) {
+    textOn = on;
+    document.body.classList.toggle('edit-text', on);
+    textBtn.classList.toggle('active', on);
+    textBtn.textContent = on ? 'Done editing text' : 'Edit text on this page';
+    textEls.forEach(function (e) {
+      if (on) { try { e.contentEditable = 'plaintext-only'; } catch (x) {} if (e.contentEditable !== 'plaintext-only') e.contentEditable = 'true'; e.spellcheck = true; }
+      else e.removeAttribute('contenteditable');
+    });
+    var m = on ? 'addEventListener' : 'removeEventListener';
+    document[m]('input', onTextInput); document[m]('keydown', onTextKey); document[m]('click', onTextClick, true);
+    status.textContent = on ? 'Click any text on the page and type. Press Enter when done with a line.' : '';
+  }
+  textBtn.addEventListener('click', function () { setTextMode(!textOn); });
 
+  // ----- section controls -----
+  var secOn = false, bars = [];
+  function renderBars() {
+    bars.forEach(function (b) { b.remove(); }); bars = [];
+    if (!secOn) return;
+    sections.forEach(function (s, idx) {
+      var bar = el('div', 'edit-sectionbar');
+      bar.appendChild(el('span', '', secNames[idx]));
+      function b(txt, title, fn) { var x = el('button', '', txt); x.type = 'button'; x.title = title; x.addEventListener('click', fn); bar.appendChild(x); }
+      b('↑', 'Move up', function () { move(idx, -1); });
+      b('↓', 'Move down', function () { move(idx, 1); });
+      b('Shade', 'Switch the background shade', function () { lay.tint[idx] = !lay.tint[idx]; saveLay(); applyLayout(); });
+      b(lay.hidden.indexOf(idx) === -1 ? 'Hide' : 'Show', 'Hide or show this section', function () {
+        var k = lay.hidden.indexOf(idx);
+        if (k === -1) lay.hidden.push(idx); else lay.hidden.splice(k, 1);
+        saveLay(); applyLayout(); renderBars();
+      });
+      s.insertBefore(bar, s.firstChild);
+      bars.push(bar);
+    });
+  }
+  function move(idx, d) {
+    var k = lay.order.indexOf(idx), j = k + d;
+    if (j < 0 || j >= lay.order.length) return;
+    var t = lay.order[k]; lay.order[k] = lay.order[j]; lay.order[j] = t;
+    saveLay(); applyLayout();
+    sections[idx].scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  function setSecMode(on) {
+    secOn = on;
+    document.body.classList.toggle('edit-sections', on);
+    secBtn.classList.toggle('active', on);
+    secBtn.textContent = on ? 'Done with sections' : 'Move, hide, or shade sections';
+    renderBars();
+  }
+  secBtn.addEventListener('click', function () {
+    if (!sections.length) { status.textContent = 'This page has no sections to move.'; return; }
+    setSecMode(!secOn);
+  });
+
+  // ----- copy / reset / exit -----
+  function allChanges() {
+    var out = [];
+    var keys = [];
+    GROUPS.forEach(function (g) { g.items.forEach(function (it) {
+      if (it.kind === 'choice') Object.keys(it.options[0].vars).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
+      if (keys.indexOf(it.v) < 0) keys.push(it.v);
+    }); });
+    var lines = [];
+    keys.forEach(function (k) { if (current[k] !== undefined) lines.push('  ' + k + ': ' + current[k] + ';'); });
+    if (lines.length) out.push('STYLE SETTINGS (paste at the very bottom of style.css)\n:root {\n' + lines.join('\n') + '\n}');
+    Object.keys(texts).forEach(function (p) {
+      var ids = Object.keys(texts[p]);
+      if (!ids.length) return;
+      out.push('TEXT CHANGES on ' + p + '\n' + ids.map(function (i, n) {
+        return (n + 1) + '. "' + String(texts[p][i].o).trim() + '"  ->  "' + String(texts[p][i].n).trim() + '"';
+      }).join('\n'));
+    });
+    Object.keys(lays).forEach(function (p) {
+      var L = lays[p], ch = [];
+      if (!L || !L.order || !L.names) return;
+      var moved = L.order.some(function (v, i) { return v !== i; });
+      if (moved) ch.push('Order top to bottom: ' + L.order.map(function (i) { return L.names[i]; }).join(' > '));
+      if (L.hidden.length) ch.push('Hide: ' + L.hidden.map(function (i) { return L.names[i]; }).join(', '));
+      var orig = p === page ? tintOrig : null;
+      if (orig) {
+        var sh = [];
+        L.tint.forEach(function (t, i) { if (!!t !== !!orig[i]) sh.push(L.names[i] + (t ? ' (shaded)' : ' (not shaded)')); });
+        if (sh.length) ch.push('Background shade changed: ' + sh.join(', '));
+      }
+      if (ch.length) out.push('SECTION LAYOUT on ' + p + '\n' + ch.join('\n'));
+    });
+    return out.length ? out.join('\n\n') : 'No changes yet.';
+  }
   copyBtn.addEventListener('click', function () {
-    var text = settingsText();
-    code.value = text;
-    function showText(msg) { status.textContent = msg; code.hidden = false; code.focus(); code.select(); }
+    var text = allChanges();
+    code.value = text; code.hidden = false;
+    function showText(msg) { status.textContent = msg; code.focus(); code.select(); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        function () { status.textContent = 'Copied. Paste it into style.css or send it to Claude.'; code.hidden = false; },
-        function () { showText('Select the text below and copy it.'); }
-      );
-    } else {
-      showText('Select the text below and copy it.');
-    }
+        function () { status.textContent = 'Copied. Paste it to Claude, or the style part into style.css.'; },
+        function () { showText('Select the text below and copy it.'); });
+    } else { showText('Select the text below and copy it.'); }
   });
-
   resetBtn.addEventListener('click', function () {
-    Object.keys(current).forEach(function (k) { root.style.removeProperty(k); });
-    current = {};
-    store.del(VAL_KEY);
-    Object.keys(controls).forEach(function (k) {
-      var c = controls[k];
-      setInput(c.item, c.input, defaults[k]);
-      c.out.textContent = labelFor(c.item, c.input.value);
-    });
-    status.textContent = 'Back to the settings in style.css.';
+    if (!window.confirm('Undo every edit-mode change on all pages (settings, text, and sections)?')) return;
+    store.del(KEY.vals); store.del(KEY.text); store.del(KEY.lay);
+    window.location.reload();
   });
-
   exitBtn.addEventListener('click', function () {
-    store.del(ON_KEY); store.del(VAL_KEY);
-    Object.keys(current).forEach(function (k) { root.style.removeProperty(k); });
-    panel.remove();
+    window.location.href = window.location.pathname + '?edit=off';
   });
-
   toggle.addEventListener('click', function () {
     var collapsed = panel.classList.toggle('collapsed');
     toggle.textContent = collapsed ? 'Show' : 'Hide';
