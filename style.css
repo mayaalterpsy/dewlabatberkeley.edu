@@ -371,6 +371,19 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 .side-art::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,var(--side-wash)); }
 .side-art[hidden] { display: none; }
 
+/* ---------- People cards: photo on the left, name / position / bio link on the right ---------- */
+.people { grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--photo-size) + 280px)), 1fr)); }
+.person-card {
+  display: grid; align-items: center; column-gap: 20px;
+  grid-template-columns: min(var(--photo-size), 38vw) 1fr;
+  grid-template-rows: 1fr auto auto auto 1fr;
+}
+.person-card .photo { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
+.person-card .p-name  { grid-column: 2; grid-row: 2; }
+.person-card .p-title { grid-column: 2; grid-row: 3; }
+.person-card .p-more  { grid-column: 2; grid-row: 4; }
+.alumni-row .person { flex: 0 0 min(calc(var(--photo-size) + 280px), 92%); }
+
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
    In edit mode, press "Copy style settings", then replace everything from the
