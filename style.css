@@ -4,11 +4,11 @@
    To find one, search "color picker" online, pick a shade, copy its code.
    ===================================================================== */
 :root {
-  --navy: #002676;       /* Berkeley Blue: page headers, Donate section, buttons, links */
-  --navy-dark: #010133;  /* Darker blue: the menu bar across the top, headings */
+  --navy: #021a52;       /* Berkeley Blue: page headers, Donate section, buttons, links */
+  --navy-dark: #010123;  /* Darker blue: the menu bar across the top, headings */
   --gold: #FDB515;       /* California Gold: highlighted menu tab, Donate button, accents */
-  --cream: #FBF8F1;      /* Main page background (a very light warm beige) */
-  --tint: #F3EEE3;       /* Alternating section background (slightly deeper beige) */
+  --cream: #fbf9f3;      /* Main page background (a very light warm beige) */
+  --tint: #bfd0f5;       /* Alternating section background (slightly deeper beige) */
   --card: #FFFEFA;       /* Boxes: article cards, thanks cards, and the bio pop-up */
   --ink: #11151c;        /* Main text (near-black) */
   --muted: #4f5b6b;      /* Softer gray text: captions, job titles */
@@ -28,13 +28,13 @@
    Keep the "px" after each number and the semicolon at the end of the line.
    ===================================================================== */
 :root {
-  --radius-button: 8px;   /* The gold Donate button (try 0px square, 8px soft, 999px pill) */
-  --radius-pill: 999px;   /* Menu tabs and the Email/Website/Scholar buttons in bios (999px = fully round) */
-  --radius-card: 12px;    /* Photos, article boxes, Thanks boxes, the Donate section, slideshow, video */
-  --radius-popup: 16px;   /* The floating bio box */
-  --space-section: 46px;  /* Empty space above and below each section of a page */
-  --content-width: 1000px; /* How wide the page content is on a large screen */
-  --photo-size: 190px;    /* Smallest headshot size on About Us (bigger number = bigger photos, fewer per row) */
+  --radius-button: 28px;   /* The gold Donate button (try 0px square, 8px soft, 999px pill) */
+  --radius-pill: 3px;   /* Menu tabs and the Email/Website/Scholar buttons in bios (999px = fully round) */
+  --radius-card: 19px;    /* Photos, article boxes, Thanks boxes, the Donate section, slideshow, video */
+  --radius-popup: 7px;   /* The floating bio box */
+  --space-section: 40px;  /* Empty space above and below each section of a page */
+  --content-width: 1060px; /* How wide the page content is on a large screen */
+  --photo-size: 220px;    /* Smallest headshot size on About Us (bigger number = bigger photos, fewer per row) */
   --photo-radius: 12px;   /* Headshot corners (50% would make them circles) */
   --photo-ratio: 1 / 1;   /* Headshot shape: 1 / 1 square, 4 / 5 or 3 / 4 taller */
   --photo-focus: 25%;     /* Which part of a headshot stays in view (0% = top, 100% = bottom) */
