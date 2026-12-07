@@ -355,3 +355,7 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 .alum-arrow[hidden] { display: none; }
 .alum-arrow.prev { left: -8px; } .alum-arrow.next { right: -8px; }
 @media (prefers-reduced-motion: reduce) { .people.alumni-row { scroll-behavior: auto; } }
+
+/* Page name sits at the top of the first section, right under the big title */
+.page-intro { padding-bottom: 0; }
+.page-intro .lead { margin-bottom: 0; }
