@@ -20,18 +20,18 @@
     </div>
   </header>
 
-  <div class="page-head">
+  <div class="title-band">
     <div class="wrap">
-      <h1>About Us</h1>
-      <p>Our lab would not run with all of our amazing members</p>
+      <div class="title-inner">
+        <h1>About Us</h1>
+        <p>Our lab would not run with all of our amazing members</p>
+      </div>
     </div>
   </div>
 
   <!-- Lab > Lab members -->
   <section id="lab">
     <div class="wrap">
-      <h2>The Lab</h2>
-      <hr class="rule">
       <p class="lead">[A short paragraph about the lab: when it started, what it studies, and who works here.]</p>
 
       <h3 id="members">Lab Members</h3>
@@ -196,15 +196,51 @@
   </section>
 
   <!-- Lab alumni, at the bottom -->
-  <section id="alumni" class="tint">
+  <section id="alumni" class="alumni-section">
     <div class="wrap">
       <h2>Lab Alumni</h2>
       <hr class="rule">
-      <ul class="alumni">
-        <li>Rosaline Qi <span>&middot; Lab Manager, 2025 &middot; now Clinical Psychology PhD Student at UCLA </span></li>
-        <li>[Alumni Name] <span>&middot; [Role], [Years] &middot; now [Current position]</span></li>
-        <li>[Alumni Name] <span>&middot; [Role], [Years] &middot; now [Current position]</span></li>
-      </ul>
+      <p class="hint">Select an alum to read more. If there are more than fit, use the arrow to see the rest.</p>
+
+      <!--
+        TO ADD AN ALUM: copy one whole <div class="person"> block below, paste it right after the last one
+        (before the </div> that closes the row), and change the photo file name, the name, the years, and the bio.
+        They stay in a single row; the arrow buttons appear on their own when there are too many to fit.
+      -->
+      <div class="alumni-wrap">
+        <button type="button" class="alum-arrow prev" aria-label="Show earlier alumni" hidden>&#8249;</button>
+        <div class="people alumni-row" id="alumni-row">
+        <div class="person">
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">Rosaline Qi</span>
+            <span class="p-title">2025</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>Rosaline Qi was the DEW Lab Lab Manager in 2025. She is now a Clinical Psychology PhD student at UCLA.</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@example.com">Email</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="person">
+          <button type="button" class="person-card" aria-haspopup="dialog">
+            <span class="photo">Photo</span>
+            <span class="p-name">[Alumni Name]</span>
+            <span class="p-title">[Years]</span>
+            <span class="p-more">Read bio &rsaquo;</span>
+          </button>
+          <div class="bio" hidden>
+            <p>[Short bio: role in the lab, what they are doing now.]</p>
+            <ul class="bio-links">
+              <li><a href="mailto:name@example.com">Email</a></li>
+            </ul>
+          </div>
+        </div>
+        </div>
+        <button type="button" class="alum-arrow next" aria-label="Show more alumni" hidden>&#8250;</button>
+      </div>
     </div>
   </section>
 
