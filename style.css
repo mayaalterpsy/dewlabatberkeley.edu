@@ -387,6 +387,11 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 .people + .people { margin-top: var(--people-gap); }
 .hint + .people { margin-top: 22px; }
 
+/* Research Assistants: a grid with the name and title below each photo (room for many people) */
+.people.people-grid { grid-template-columns: repeat(auto-fill, minmax(var(--photo-size), 1fr)); }
+.people-grid .person-card { display: block; }
+.people-grid .person-card .photo { margin-bottom: 10px; }
+
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
    In edit mode, press "Copy style settings", then replace everything from the
