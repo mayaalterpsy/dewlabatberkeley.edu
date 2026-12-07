@@ -11,7 +11,7 @@
 
   <header class="topbar">
     <div class="wrap">
-      <a class="logo" href="index.html">The DEW Lab</a>
+      <a class="logo" href="index.html">DEW Lab</a>
       <nav class="menu" aria-label="Main">
         <a href="index.html" class="current"><img class="menu-icon" src="images/icons/home.png" alt=""><span>Home</span></a>
         <a href="about.html"><img class="menu-icon" src="images/icons/about.png" alt=""><span>About Us</span></a>
@@ -21,14 +21,22 @@
     </div>
   </header>
 
-  <!-- Photo slideshow behind the page title. It plays by itself.
+  <!-- Big title. As you scroll it fades and "DEW Lab" appears in the top-left of the menu bar. -->
+  <div class="title-band">
+    <div class="wrap">
+      <div class="title-inner">
+        <h1><span class="ac">D</span>rawing and <span class="ac">E</span>arly <span class="ac">W</span>riting <span class="ac">Lab</span></h1>
+        <p>Department of Psychology &middot; UC Berkeley</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo slideshow. It plays by itself; the left and right arrow keys also move through it.
        Put photos in the images/slideshow folder and they appear automatically. -->
   <div class="hero-show" data-seconds="5" data-folder="images/slideshow">
     <div class="hero-slides" aria-hidden="true"></div>
-    <div class="wrap hero-text">
-      <h1>The DEW Lab</h1>
-      <p>Department of Psychology &middot; UC Berkeley</p>
-    </div>
+    <button class="hero-arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
+    <button class="hero-arrow next" type="button" aria-label="Next photo">&#8250;</button>
   </div>
 
   <!-- Mission statement -->

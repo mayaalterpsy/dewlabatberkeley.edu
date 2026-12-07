@@ -21,6 +21,7 @@
   --footer-text: #c9d0de; /* Footer text */
   --photo-bg: #dde2ec;   /* Placeholder color behind headshots */
   --icon-chip: #FBF8F1;  /* Circle behind each menu icon */
+  --title-accent: #FDB515; /* Highlighted letters D, E, W and the word Lab in the home page title */
 }
 
 /* =====================================================================
@@ -44,8 +45,8 @@
   --card-border: 1px;     /* Thickness of box outlines */
   --shadow-strength: 0;   /* Soft shadow under boxes (0 = none, 0.3 = strong) */
   --slide-ratio: 16 / 9;  /* Slideshow shape */
-  --hero-height: 460px;   /* Height of the home page photo slideshow */
-  --hero-dim: 0.4;        /* How much the slideshow photos are darkened so the title is readable (0 = none, 0.8 = dark) */
+  --hero-height: 420px;   /* Height of the home page photo slideshow */
+  --hero-dim: 0;          /* Optional darkening over the slideshow photos (0 = none, 0.8 = dark) */
   --menu-icon-size: 26px; /* Size of the menu icons */
   --hero-pad: 48px;       /* Height of the page title banner */
   --menu-pad: 12px;       /* Height of the menu bar */
@@ -322,13 +323,21 @@ body.edit-sections section.edit-hidden { display: block; opacity: .3; }
 .menu-icon { width: var(--menu-icon-size); height: var(--menu-icon-size); object-fit: contain; background: var(--icon-chip); border-radius: 50%; padding: 3px; flex: 0 0 auto; }
 
 /* ---------- Home page photo slideshow (behind the title) ---------- */
-.hero-show { position: relative; height: var(--hero-height); background: var(--hero-bg); color: #fff; overflow: hidden; display: flex; align-items: center; }
+.hero-show { position: relative; height: var(--hero-height); background: var(--hero-bg); color: #fff; overflow: hidden; }
 .hero-slides { position: absolute; inset: 0; }
 .hero-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
 .hero-slides img.active { opacity: 1; }
 .hero-show::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(1,1,51,calc(var(--hero-dim) * .6)), rgba(1,1,51,var(--hero-dim))); pointer-events: none; }
-.hero-text { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; align-items: var(--head-items); text-align: var(--head-align); text-shadow: 0 2px 12px rgba(0,0,0,.45); }
-.hero-text h1 { margin: 0 0 8px; font-size: calc(var(--h1-size) * 1.45); line-height: 1.15; }
-.hero-text p { margin: 0; font-size: 1.15rem; max-width: 640px; }
-@media (max-width: 640px) { .hero-show { height: calc(var(--hero-height) * .7); } .menu-icon { width: 22px; height: 22px; } }
+@media (max-width: 640px) { .hero-show { height: calc(var(--hero-height) * .7); } .title-band h1 { font-size: calc(var(--h1-size) * 1.25); } .menu-icon { width: 22px; height: 22px; } }
 @media (prefers-reduced-motion: reduce) { .hero-slides img { transition: none; } }
+
+/* ---------- Home page big title (fades into the menu bar as you scroll) ---------- */
+.title-band { background: var(--hero-bg); color: #fff; text-align: center; padding: calc(var(--hero-pad) * 1.1) 0 calc(var(--hero-pad) * .9); }
+.title-inner { transform-origin: top left; will-change: opacity, transform; }
+.title-band h1 { margin: 0; font-size: calc(var(--h1-size) * 1.7); line-height: 1.15; }
+.title-band .ac { color: var(--title-accent); }
+.title-band p { margin: 10px 0 0; font-size: 1.1rem; opacity: .9; }
+body.fade-title .logo { opacity: var(--logo-o, 0); }
+.hero-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.4); color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer; opacity: .75; }
+.hero-arrow:hover, .hero-arrow:focus-visible { opacity: 1; background: rgba(0,0,0,.65); }
+.hero-arrow.prev { left: 14px; } .hero-arrow.next { right: 14px; }

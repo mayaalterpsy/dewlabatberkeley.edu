@@ -85,15 +85,51 @@
       img.src = folder + '/' + encodeURIComponent(n);
       box.appendChild(img);
     });
-    var imgs = box.querySelectorAll('img'), cur = 0;
+    var imgs = box.querySelectorAll('img'), cur = 0, timer = null;
     imgs[0].classList.add('active');
-    if (reduce || imgs.length < 2) return;
-    setInterval(function () {
+    function go(n) {
       imgs[cur].classList.remove('active');
-      cur = (cur + 1) % imgs.length;
+      cur = (n + imgs.length) % imgs.length;
       imgs[cur].classList.add('active');
-    }, seconds * 1000);
+    }
+    function start() { if (!reduce && imgs.length > 1) timer = setInterval(function () { go(cur + 1); }, seconds * 1000); }
+    function restart() { clearInterval(timer); start(); }
+    function step(d) { go(cur + d); restart(); }
+    var prev = hero.querySelector('.hero-arrow.prev'), next = hero.querySelector('.hero-arrow.next');
+    if (imgs.length < 2) { if (prev) prev.hidden = true; if (next) next.hidden = true; return; }
+    if (prev) prev.addEventListener('click', function () { step(-1); });
+    if (next) next.addEventListener('click', function () { step(1); });
+    // Left and right arrow keys move through the photos (ignored while typing or in a pop-up).
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      var t = e.target;
+      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (document.querySelector('dialog[open]')) return;
+      step(e.key === 'ArrowLeft' ? -1 : 1);
+    });
+    start();
   }).catch(function () {});
+})();
+
+// Home page: the big title fades as you scroll, and "DEW Lab" fades in at the top left.
+(function () {
+  var band = document.querySelector('.title-band');
+  var inner = band && band.querySelector('.title-inner');
+  if (!inner) return;
+  document.body.classList.add('fade-title');
+  var ticking = false;
+  function clamp(x) { return Math.max(0, Math.min(1, x)); }
+  function update() {
+    ticking = false;
+    var p = clamp(window.scrollY / (band.offsetHeight * 0.75));
+    inner.style.opacity = String(1 - p);
+    inner.style.transform = 'translate(' + (-p * 40) + 'px,' + (-p * 24) + 'px) scale(' + (1 - p * 0.2) + ')';
+    document.documentElement.style.setProperty('--logo-o', String(clamp((p - 0.35) / 0.65)));
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
 })();
 
 // Floating bios on the About Us page.
@@ -212,7 +248,7 @@
       { v: '--hover-lift',    label: 'Headshot lift when pointed at', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
       { v: '--bio-photo-size', label: 'Headshot size in the bio pop-up', kind: 'num', unit: 'px', min: 64, max: 220, step: 4 },
       { v: '--hero-height',   label: 'Home page slideshow height', kind: 'num', unit: 'px', min: 240, max: 800, step: 20 },
-      { v: '--hero-dim',      label: 'Darkening over slideshow photos', kind: 'num', unit: '', min: 0, max: 0.8, step: 0.05 },
+      { v: '--hero-dim',      label: 'Optional darkening over slideshow photos', kind: 'num', unit: '', min: 0, max: 0.8, step: 0.05 },
       { v: '--menu-icon-size', label: 'Menu icon size', kind: 'num', unit: 'px', min: 16, max: 48, step: 2 },
       { v: '--slide-ratio',   label: 'Slideshow shape', kind: 'choice', options: [
           opt('Wide (16:9)', { '--slide-ratio': '16 / 9' }), opt('Standard (4:3)', { '--slide-ratio': '4 / 3' }),
@@ -255,6 +291,7 @@
       { v: '--muted',      label: 'Softer gray text', kind: 'color' },
       { v: '--photo-bg',   label: 'Behind headshots (placeholder)', kind: 'color' },
       { v: '--icon-chip',  label: 'Circle behind menu icons', kind: 'color' },
+      { v: '--title-accent', label: 'Highlighted letters in the home title', kind: 'color' },
       { v: '--footer-bg',  label: 'Footer background', kind: 'color' },
       { v: '--footer-text', label: 'Footer text', kind: 'color' }
     ]}
