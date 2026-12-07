@@ -77,7 +77,10 @@ body {
   color: var(--ink);
   background: var(--cream);
   line-height: var(--line-height);
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;   /* keeps the footer at the bottom of the window on short pages */
 }
+footer { margin-top: auto; }
 h1, h2, h3, h4, .logo { font-family: var(--heading-font); font-weight: var(--heading-weight); }
 a { color: var(--navy); }
 img { max-width: 100%; }
