@@ -154,6 +154,19 @@
   update();
 })();
 
+// Side pictures: find the uploaded image (jpg, jpeg, png, or webp) or hide the space if there is none.
+(function () {
+  document.querySelectorAll('.side-art img[data-base]').forEach(function (img) {
+    var base = img.getAttribute('data-base'), exts = ['jpg', 'jpeg', 'png', 'webp'], i = 0;
+    img.addEventListener('error', function () {
+      i++;
+      if (i < exts.length) img.src = base + '.' + exts[i];
+      else img.parentNode.hidden = true;
+    });
+    img.src = base + '.' + exts[0];
+  });
+})();
+
 // Floating bios on the About Us page.
 (function () {
   var dialog = document.getElementById('bio-dialog');
@@ -269,6 +282,8 @@
       { v: '--photo-focus',   label: 'Headshot crop (0% = top of photo, 100% = bottom)', kind: 'num', unit: '%', min: 0, max: 100, step: 5 },
       { v: '--hover-lift',    label: 'Headshot lift when pointed at', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
       { v: '--bio-photo-size', label: 'Headshot size in the bio pop-up', kind: 'num', unit: 'px', min: 64, max: 220, step: 4 },
+      { v: '--side-wash',     label: 'Side pictures: white fade over them', kind: 'num', unit: '', min: 0, max: 0.9, step: 0.05 },
+      { v: '--side-gap',      label: 'Side pictures: space from the content', kind: 'num', unit: 'px', min: 0, max: 120, step: 4 },
       { v: '--hero-height',   label: 'Home page slideshow height', kind: 'num', unit: 'px', min: 240, max: 800, step: 20 },
       { v: '--hero-dim',      label: 'Optional darkening over slideshow photos', kind: 'num', unit: '', min: 0, max: 0.8, step: 0.05 },
       { v: '--menu-icon-size', label: 'Menu icon size', kind: 'num', unit: 'px', min: 16, max: 48, step: 2 },

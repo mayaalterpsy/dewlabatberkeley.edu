@@ -48,6 +48,8 @@
   --hero-height: 420px;   /* Height of the home page photo slideshow */
   --hero-dim: 0;          /* Optional darkening over the slideshow photos (0 = none, 0.8 = dark) */
   --menu-icon-size: 26px; /* Size of the menu icons */
+  --side-wash: 0.55;      /* Side pictures: how much white is laid over them (0 = full color, 0.9 = very faint) */
+  --side-gap: 0px;        /* Side pictures: space between them and the page content */
   --hero-pad: 48px;       /* Height of the page title banner */
   --menu-pad: 12px;       /* Height of the menu bar */
   --menu-size: .95rem;    /* Menu link text size */
@@ -359,6 +361,15 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 /* Page name sits at the top of the first section, right under the big title */
 .page-intro { padding-bottom: 0; }
 .page-intro .lead { margin-bottom: 0; }
+
+/* ---------- Side pictures (About, Our Work, Thanks) ---------- */
+.side-art { position: fixed; top: 0; bottom: 0; z-index: -1; pointer-events: none; overflow: hidden;
+  width: max(0px, calc((100% - var(--content-width)) / 2 - var(--side-gap))); }
+.side-art.left { left: 0; }
+.side-art.right { right: 0; }
+.side-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.side-art::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,var(--side-wash)); }
+.side-art[hidden] { display: none; }
 
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
