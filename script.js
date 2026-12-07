@@ -322,7 +322,10 @@
   // ----- remember the original page before any edits -----
   var defaults = {};
   var cs = window.getComputedStyle(root);
-  GROUPS.forEach(function (g) { g.items.forEach(function (it) { defaults[it.v] = cs.getPropertyValue(it.v).trim(); }); });
+  GROUPS.forEach(function (g) { g.items.forEach(function (it) {
+    defaults[it.v] = cs.getPropertyValue(it.v).trim();
+    if (it.kind === 'choice') Object.keys(it.options[0].vars).forEach(function (k) { defaults[k] = cs.getPropertyValue(k).trim(); });
+  }); });
 
   var textEls = Array.prototype.slice.call(document.querySelectorAll(
     'h1,h2,h3,h4,p,li,blockquote,figcaption,.logo,.menu a,.btn,footer .wrap'
@@ -396,7 +399,7 @@
 
   var body = el('div', 'edit-body');
   var note = el('p', 'edit-note');
-  note.innerHTML = 'Changes show only on your screen. When you like the result, press <b>Copy all changes</b> and send them to Claude (or paste the style part at the very bottom of <b>style.css</b>).';
+  note.innerHTML = 'Changes show only on your screen. When you like the result, press <b>Copy style settings</b>, then in <b>style.css</b> paste it over the block between the START and END MY SETTINGS lines at the bottom. Text and section changes go to Claude with the other copy button.';
   body.appendChild(note);
   panel.appendChild(body);
 
@@ -490,10 +493,11 @@
 
   // ----- buttons -----
   var actions = el('div', 'edit-actions');
-  var copyBtn = el('button', 'primary', 'Copy all changes'); copyBtn.type = 'button';
+  var copyBtn = el('button', 'primary', 'Copy style settings'); copyBtn.type = 'button';
+  var copyNotesBtn = el('button', '', 'Copy text and section changes'); copyNotesBtn.type = 'button';
   var resetBtn = el('button', '', 'Reset everything'); resetBtn.type = 'button';
   var exitBtn = el('button', '', 'Exit edit mode'); exitBtn.type = 'button';
-  actions.appendChild(copyBtn); actions.appendChild(resetBtn); actions.appendChild(exitBtn);
+  actions.appendChild(copyBtn); actions.appendChild(copyNotesBtn); actions.appendChild(resetBtn); actions.appendChild(exitBtn);
   body.appendChild(actions);
   var status = el('p', 'edit-status'); status.setAttribute('aria-live', 'polite');
   body.appendChild(status);
@@ -568,16 +572,27 @@
   });
 
   // ----- copy / reset / exit -----
+  // The complete list of every setting, ready to paste into style.css between its START and END lines.
+  var FOLLOW = { '--hero-bg': '--navy', '--band-bg': '--navy' }; // these follow the main blue unless set to something different
+  function liveVal(k) { return current[k] !== undefined ? current[k] : defaults[k]; }
+  function styleBlock() {
+    var lines = [], seen = {};
+    GROUPS.forEach(function (g) { g.items.forEach(function (it) {
+      var ks = [it.v];
+      if (it.kind === 'choice') Object.keys(it.options[0].vars).forEach(function (k) { if (ks.indexOf(k) < 0) ks.push(k); });
+      ks.forEach(function (k) {
+        if (seen[k]) return; seen[k] = 1;
+        var v = liveVal(k);
+        if (v === undefined || v === '') return;
+        // Unedited colors that matched the main blue when the page loaded keep following it.
+        if (FOLLOW[k] && current[k] === undefined && norm(defaults[k]) === norm(defaults[FOLLOW[k]])) return;
+        lines.push('  ' + k + ': ' + v + ';');
+      });
+    }); });
+    return '/* START MY SETTINGS */\n:root {\n' + lines.join('\n') + '\n}\n/* END MY SETTINGS */';
+  }
   function allChanges() {
     var out = [];
-    var keys = [];
-    GROUPS.forEach(function (g) { g.items.forEach(function (it) {
-      if (it.kind === 'choice') Object.keys(it.options[0].vars).forEach(function (k) { if (keys.indexOf(k) < 0) keys.push(k); });
-      if (keys.indexOf(it.v) < 0) keys.push(it.v);
-    }); });
-    var lines = [];
-    keys.forEach(function (k) { if (current[k] !== undefined) lines.push('  ' + k + ': ' + current[k] + ';'); });
-    if (lines.length) out.push('STYLE SETTINGS (paste at the very bottom of style.css)\n:root {\n' + lines.join('\n') + '\n}');
     Object.keys(texts).forEach(function (p) {
       var ids = Object.keys(texts[p]);
       if (!ids.length) return;
@@ -599,17 +614,22 @@
       }
       if (ch.length) out.push('SECTION LAYOUT on ' + p + '\n' + ch.join('\n'));
     });
-    return out.length ? out.join('\n\n') : 'No changes yet.';
+    return out.length ? out.join('\n\n') : 'No text or section changes yet.';
   }
-  copyBtn.addEventListener('click', function () {
-    var text = allChanges();
+  function copyOut(text, okMsg) {
     code.value = text; code.hidden = false;
     function showText(msg) { status.textContent = msg; code.focus(); code.select(); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        function () { status.textContent = 'Copied. Paste it to Claude, or the style part into style.css.'; },
+        function () { status.textContent = okMsg; },
         function () { showText('Select the text below and copy it.'); });
     } else { showText('Select the text below and copy it.'); }
+  }
+  copyBtn.addEventListener('click', function () {
+    copyOut(styleBlock(), 'Copied. In style.css, select from the START MY SETTINGS line to the END MY SETTINGS line and paste over it.');
+  });
+  copyNotesBtn.addEventListener('click', function () {
+    copyOut(allChanges(), 'Copied. Paste this to Claude to apply the text and section changes.');
   });
   resetBtn.addEventListener('click', function () {
     if (!window.confirm('Undo every edit-mode change on all pages (settings, text, and sections)?')) return;

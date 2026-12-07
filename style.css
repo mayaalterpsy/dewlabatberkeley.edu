@@ -359,3 +359,14 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 /* Page name sits at the top of the first section, right under the big title */
 .page-intro { padding-bottom: 0; }
 .page-intro .lead { margin-bottom: 0; }
+
+/* =====================================================================
+   MY SETTINGS - paste your edit-mode settings here.
+   In edit mode, press "Copy style settings", then replace everything from the
+   START line to the END line (including those two lines) with what you copied.
+   These values win over the ones near the top of this file. Keep this at the very bottom.
+   ===================================================================== */
+/* START MY SETTINGS */
+:root {
+}
+/* END MY SETTINGS */
