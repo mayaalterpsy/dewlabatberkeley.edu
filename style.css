@@ -368,5 +368,59 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
    ===================================================================== */
 /* START MY SETTINGS */
 :root {
+  --radius-button: 28px;
+  --radius-pill: 3px;
+  --radius-card: 19px;
+  --photo-radius: 12px;
+  --radius-popup: 7px;
+  --space-section: 40px;
+  --content-width: 1060px;
+  --hero-pad: 48px;
+  --menu-pad: 12px;
+  --people-gap: 22px;
+  --card-pad: 22px;
+  --rule-width: 56px;
+  --rule-height: 4px;
+  --quote-bar: 5px;
+  --card-border: 1px;
+  --shadow-strength: 0;
+  --bio-width: 620px;
+  --photo-size: 220px;
+  --photo-ratio: 1 / 1;
+  --photo-focus: 25%;
+  --hover-lift: 3px;
+  --bio-photo-size: 112px;
+  --hero-height: 420px;
+  --hero-dim: 0;
+  --menu-icon-size: 26px;
+  --slide-ratio: 16 / 9;
+  --font: "Trebuchet MS", Helvetica, sans-serif;
+  --heading-font: "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  --heading-weight: 600;
+  --font-size: 16px;
+  --line-height: 1.4;
+  --h1-size: 2.2rem;
+  --h2-size: 1.6rem;
+  --menu-size: 1.1rem;
+  --mission-size: 1.3rem;
+  --menu-pos: sticky;
+  --head-align: left;
+  --head-items: flex-start;
+  --navy: #021a52;
+  --navy-dark: #010123;
+  --gold: #FDB515;
+  --btn-text: #000000;
+  --menu-text: #dbe3f2;
+  --cream: #fbf9f3;
+  --tint: #bfd0f5;
+  --card: #FFFEFA;
+  --line: #e4ddd0;
+  --ink: #11151c;
+  --muted: #4f5b6b;
+  --photo-bg: #dde2ec;
+  --icon-chip: #FBF8F1;
+  --title-accent: #FDB515;
+  --footer-bg: #000000;
+  --footer-text: #c9d0de;
 }
 /* END MY SETTINGS */
