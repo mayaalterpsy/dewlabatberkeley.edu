@@ -43,6 +43,59 @@
   start();
 })();
 
+// Home page photo slideshow. Photos in images/slideshow appear automatically.
+(function () {
+  var hero = document.querySelector('.hero-show');
+  if (!hero) return;
+  var box = hero.querySelector('.hero-slides');
+  var folder = hero.getAttribute('data-folder') || 'images/slideshow';
+  var seconds = parseFloat(hero.getAttribute('data-seconds')) || 5;
+  var REPO = 'mayaalterpsy/dewlabatberkeley.edu'; // the GitHub repository that holds this site
+  var IMG = /\.(jpe?g|png|webp|gif|avif)$/i;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function clean(names) {
+    return names.filter(function (n) { return IMG.test(n); }).sort(function (a, b) {
+      return a.localeCompare(b, undefined, { numeric: true });
+    });
+  }
+  function fromGitHub() {
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem('dewHeroList') || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < 300000) return Promise.resolve(cached.names);
+    return fetch('https://api.github.com/repos/' + REPO + '/contents/' + folder + '?ref=main')
+      .then(function (r) { if (!r.ok) throw new Error('api'); return r.json(); })
+      .then(function (items) {
+        var names = clean(items.filter(function (i) { return i.type === 'file'; }).map(function (i) { return i.name; }));
+        try { sessionStorage.setItem('dewHeroList', JSON.stringify({ t: Date.now(), names: names })); } catch (e) {}
+        return names;
+      });
+  }
+  function fromList() {
+    return fetch(folder + '/slides.json').then(function (r) { return r.json(); }).then(clean);
+  }
+
+  fromGitHub().catch(fromList).then(function (names) {
+    if (!names || !names.length) return;
+    names.forEach(function (n, i) {
+      var img = document.createElement('img');
+      img.alt = '';
+      img.decoding = 'async';
+      if (i > 0) img.loading = 'lazy';
+      img.src = folder + '/' + encodeURIComponent(n);
+      box.appendChild(img);
+    });
+    var imgs = box.querySelectorAll('img'), cur = 0;
+    imgs[0].classList.add('active');
+    if (reduce || imgs.length < 2) return;
+    setInterval(function () {
+      imgs[cur].classList.remove('active');
+      cur = (cur + 1) % imgs.length;
+      imgs[cur].classList.add('active');
+    }, seconds * 1000);
+  }).catch(function () {});
+})();
+
 // Floating bios on the About Us page.
 (function () {
   var dialog = document.getElementById('bio-dialog');
@@ -158,6 +211,9 @@
       { v: '--photo-focus',   label: 'Headshot crop (0% = top of photo, 100% = bottom)', kind: 'num', unit: '%', min: 0, max: 100, step: 5 },
       { v: '--hover-lift',    label: 'Headshot lift when pointed at', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
       { v: '--bio-photo-size', label: 'Headshot size in the bio pop-up', kind: 'num', unit: 'px', min: 64, max: 220, step: 4 },
+      { v: '--hero-height',   label: 'Home page slideshow height', kind: 'num', unit: 'px', min: 240, max: 800, step: 20 },
+      { v: '--hero-dim',      label: 'Darkening over slideshow photos', kind: 'num', unit: '', min: 0, max: 0.8, step: 0.05 },
+      { v: '--menu-icon-size', label: 'Menu icon size', kind: 'num', unit: 'px', min: 16, max: 48, step: 2 },
       { v: '--slide-ratio',   label: 'Slideshow shape', kind: 'choice', options: [
           opt('Wide (16:9)', { '--slide-ratio': '16 / 9' }), opt('Standard (4:3)', { '--slide-ratio': '4 / 3' }),
           opt('Photo (3:2)', { '--slide-ratio': '3 / 2' }), opt('Cinema (21:9)', { '--slide-ratio': '21 / 9' }),
@@ -198,6 +254,7 @@
       { v: '--ink',        label: 'Main text', kind: 'color' },
       { v: '--muted',      label: 'Softer gray text', kind: 'color' },
       { v: '--photo-bg',   label: 'Behind headshots (placeholder)', kind: 'color' },
+      { v: '--icon-chip',  label: 'Circle behind menu icons', kind: 'color' },
       { v: '--footer-bg',  label: 'Footer background', kind: 'color' },
       { v: '--footer-text', label: 'Footer text', kind: 'color' }
     ]}

@@ -13,18 +13,21 @@
     <div class="wrap">
       <a class="logo" href="index.html">The DEW Lab</a>
       <nav class="menu" aria-label="Main">
-        <a href="index.html" class="current">Home</a>
-        <a href="about.html">About Us</a>
-        <a href="work.html">Our Work</a>
-        <a href="thanks.html">Thanks</a>
+        <a href="index.html" class="current"><img class="menu-icon" src="images/icons/home.png" alt=""><span>Home</span></a>
+        <a href="about.html"><img class="menu-icon" src="images/icons/about.png" alt=""><span>About Us</span></a>
+        <a href="work.html"><img class="menu-icon" src="images/icons/work.png" alt=""><span>Our Work</span></a>
+        <a href="thanks.html"><img class="menu-icon" src="images/icons/thanks.png" alt=""><span>Thanks</span></a>
       </nav>
     </div>
   </header>
 
-  <div class="page-head">
-    <div class="wrap">
+  <!-- Photo slideshow behind the page title. It plays by itself.
+       Put photos in the images/slideshow folder and they appear automatically. -->
+  <div class="hero-show" data-seconds="5" data-folder="images/slideshow">
+    <div class="hero-slides" aria-hidden="true"></div>
+    <div class="wrap hero-text">
       <h1>The DEW Lab</h1>
-      <p> Department of Psychology &middot; UC Berkeley</p>
+      <p>Department of Psychology &middot; UC Berkeley</p>
     </div>
   </div>
 
@@ -53,33 +56,6 @@
     </div>
   </section>
 
-  <!-- Work samples slideshow -->
-  <section id="samples" class="tint">
-    <div class="wrap">
-      <h2>Work Samples</h2>
-      <hr class="rule">
-      <div class="slideshow">
-        <div class="slides">
-          <figure class="slide active">
-            <img src="images/sample1.jpg" alt="[Describe photo 1]">
-            <figcaption>[Caption for photo 1]</figcaption>
-          </figure>
-          <figure class="slide">
-            <img src="images/sample2.jpg" alt="[Describe photo 2]">
-            <figcaption>[Caption for photo 2]</figcaption>
-          </figure>
-          <figure class="slide">
-            <img src="images/sample3.jpg" alt="[Describe photo 3]">
-            <figcaption>[Caption for photo 3]</figcaption>
-          </figure>
-          <!-- To add a photo: copy one <figure class="slide"> block, paste it above this line, and change the file name and text. -->
-        </div>
-        <button class="arrow prev" aria-label="Previous photo">&#8249;</button>
-        <button class="arrow next" aria-label="Next photo">&#8250;</button>
-        <div class="dots"></div>
-      </div>
-    </div>
-  </section>
 
   <footer>
     <div class="wrap">
