@@ -384,6 +384,9 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 .person-card .p-more  { grid-column: 2; grid-row: 4; }
 .alumni-row .person { flex: 0 0 min(calc(var(--photo-size) + 280px), 92%); }
 
+.people + .people { margin-top: var(--people-gap); }
+.hint + .people { margin-top: 22px; }
+
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
    In edit mode, press "Copy style settings", then replace everything from the
