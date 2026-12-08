@@ -48,7 +48,7 @@
   --hero-height: 420px;   /* Height of the home page photo slideshow */
   --hero-dim: 0;          /* Optional darkening over the slideshow photos (0 = none, 0.8 = dark) */
   --menu-icon-size: 40px; /* Size of the menu icons */
-  --menu-hover-grow: 1.22; /* How much a menu icon grows when you point at it (1 = no growth, 1.5 = a lot) */
+  --menu-hover-grow: 1.22; /* How much a menu item (icon and text) grows when you point at it (1 = no growth, 1.5 = a lot) */
   --side-wash: 0.55;      /* Side pictures: how much white is laid over them (0 = full color, 0.9 = very faint) */
   --side-gap: 0px;        /* Side pictures: space between them and the page content */
   --hero-pad: 48px;       /* Height of the page title banner */
@@ -333,9 +333,9 @@ body.edit-sections section.edit-hidden { display: block; opacity: .3; }
 /* ---------- Menu icons ---------- */
 .menu a { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.2; }
 .menu a.current .menu-icon { filter: brightness(0) saturate(100%) invert(76%) sepia(78%) saturate(1450%) hue-rotate(352deg) brightness(104%) contrast(99%); }
-.menu-icon { transition: transform .18s ease; }
-.menu a:hover .menu-icon, .menu a:focus-visible .menu-icon { transform: scale(var(--menu-hover-grow)); }
-@media (prefers-reduced-motion: reduce) { .menu-icon { transition: none; } }
+.menu a { transition: transform .18s ease; }
+.menu a:hover, .menu a:focus-visible { transform: scale(var(--menu-hover-grow)); }
+@media (prefers-reduced-motion: reduce) { .menu a { transition: none; } }
 .menu-icon { width: var(--menu-icon-size); height: var(--menu-icon-size); object-fit: contain; flex: 0 0 auto; }
 
 /* ---------- Home page photo slideshow (behind the title) ---------- */

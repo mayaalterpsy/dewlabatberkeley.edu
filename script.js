@@ -313,7 +313,7 @@
       { v: '--mission-size',  label: 'Mission statement size', kind: 'num', unit: 'rem', min: 1, max: 2.4, step: 0.05 }
     ]},
     { title: 'Layout', items: [
-      { v: '--menu-hover-grow', label: 'Menu icon growth when pointed at (1 = none)', kind: 'num', unit: '', min: 1, max: 1.8, step: 0.02 },
+      { v: '--menu-hover-grow', label: 'Menu growth (icon and text) when pointed at (1 = none)', kind: 'num', unit: '', min: 1, max: 1.8, step: 0.02 },
       { v: '--menu-pos', label: 'Menu bar while scrolling', kind: 'choice', options: [
           opt('Stays at the top', { '--menu-pos': 'sticky' }), opt('Scrolls away', { '--menu-pos': 'static' })] },
       { v: '--head-align', label: 'Page title alignment', kind: 'choice', options: [
