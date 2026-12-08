@@ -415,6 +415,13 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 .hero-show:hover .hero-arrow, .hero-show .hero-arrow:focus-visible { opacity: .85; }
 @media (hover: none) { .hero-show .hero-arrow { display: none; } }
 
+/* Menu centered on the page; "DEW Lab" sits at the left edge (above the menu on phones) */
+.topbar .wrap { position: relative; justify-content: center; }
+.menu { justify-content: center; }
+@media (min-width: 761px) {
+  .logo { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); }
+}
+
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
    In edit mode, press "Copy style settings", then replace everything from the
