@@ -327,7 +327,6 @@
       { v: '--ink',        label: 'Main text', kind: 'color' },
       { v: '--muted',      label: 'Softer gray text', kind: 'color' },
       { v: '--photo-bg',   label: 'Behind headshots (placeholder)', kind: 'color' },
-      { v: '--icon-chip',  label: 'Circle behind menu icons', kind: 'color' },
       { v: '--title-accent', label: 'Highlighted letters in the home title', kind: 'color' },
       { v: '--footer-bg',  label: 'Footer background', kind: 'color' },
       { v: '--footer-text', label: 'Footer text', kind: 'color' }

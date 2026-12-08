@@ -47,7 +47,7 @@
   --slide-ratio: 16 / 9;  /* Slideshow shape */
   --hero-height: 420px;   /* Height of the home page photo slideshow */
   --hero-dim: 0;          /* Optional darkening over the slideshow photos (0 = none, 0.8 = dark) */
-  --menu-icon-size: 26px; /* Size of the menu icons */
+  --menu-icon-size: 40px; /* Size of the menu icons */
   --side-wash: 0.55;      /* Side pictures: how much white is laid over them (0 = full color, 0.9 = very faint) */
   --side-gap: 0px;        /* Side pictures: space between them and the page content */
   --hero-pad: 48px;       /* Height of the page title banner */
@@ -106,7 +106,7 @@ img { max-width: 100%; }
   border-radius: var(--radius-pill); font-size: var(--menu-size);
 }
 .menu a:hover { background: rgba(255,255,255,.14); color: #fff; }
-.menu a.current { background: var(--gold); color: var(--btn-text); font-weight: 600; }
+.menu a.current { background: none; color: var(--gold); font-weight: 600; }
 
 /* ---------- Headings and sections ---------- */
 .page-head { background: var(--hero-bg); color: #fff; padding: var(--hero-pad) 0 calc(var(--hero-pad) - 8px); }
@@ -193,7 +193,8 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 .p-name { display: block; font-weight: 600; font-size: 1.02rem; }
 .p-title { display: block; color: var(--muted); font-size: .92rem; }
 .p-more { display: block; color: var(--navy); font-size: .85rem; margin-top: 4px; }
-.person-card:hover .p-more { text-decoration: underline; }
+.person-card:hover .p-name { text-decoration: underline; }
+.person-card { cursor: pointer; }
 
 body.modal-open { overflow: hidden; }
 .bio-dialog {
@@ -324,8 +325,10 @@ section.edit-hidden { display: none; }
 body.edit-sections section.edit-hidden { display: block; opacity: .3; }
 
 /* ---------- Menu icons ---------- */
-.menu a { display: inline-flex; align-items: center; gap: 8px; }
-.menu-icon { width: var(--menu-icon-size); height: var(--menu-icon-size); object-fit: contain; background: var(--icon-chip); border-radius: 50%; padding: 3px; flex: 0 0 auto; }
+.menu a { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.2; }
+.menu a.current .menu-icon { filter: brightness(0) saturate(100%) invert(76%) sepia(78%) saturate(1450%) hue-rotate(352deg) brightness(104%) contrast(99%); }
+.menu a:hover .menu-icon { opacity: .85; }
+.menu-icon { width: var(--menu-icon-size); height: var(--menu-icon-size); object-fit: contain; flex: 0 0 auto; }
 
 /* ---------- Home page photo slideshow (behind the title) ---------- */
 .hero-show { position: relative; height: var(--hero-height); background: var(--hero-bg); color: #fff; overflow: hidden; }
@@ -333,7 +336,7 @@ body.edit-sections section.edit-hidden { display: block; opacity: .3; }
 .hero-slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
 .hero-slides img.active { opacity: 1; }
 .hero-show::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(1,1,51,calc(var(--hero-dim) * .6)), rgba(1,1,51,var(--hero-dim))); pointer-events: none; }
-@media (max-width: 640px) { .hero-show { height: calc(var(--hero-height) * .7); } .title-band h1 { font-size: calc(var(--h1-size) * 1.25); } .menu-icon { width: 22px; height: 22px; } }
+@media (max-width: 640px) { .hero-show { height: calc(var(--hero-height) * .7); } .title-band h1 { font-size: calc(var(--h1-size) * 1.25); } .menu-icon { width: 30px; height: 30px; } }
 @media (prefers-reduced-motion: reduce) { .hero-slides img { transition: none; } }
 
 /* ---------- Home page big title (fades into the menu bar as you scroll) ---------- */
@@ -348,7 +351,8 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 .hero-arrow.prev { left: 14px; } .hero-arrow.next { right: 14px; }
 
 /* ---------- Lab Alumni: a single row of headshots ---------- */
-.alumni-section { border-top: 1px solid var(--line); }
+.alumni-section { padding-top: 0; }
+.alumni-section > .wrap { border-top: 1px solid var(--line); padding-top: var(--space-section); }
 .alumni-wrap { position: relative; }
 .people.alumni-row { display: flex; gap: var(--people-gap); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 6px; scroll-behavior: smooth; padding: 10px 6px 14px; margin: 0 -6px; scrollbar-width: thin; }
 .alumni-row .person { flex: 0 0 var(--photo-size); scroll-snap-align: start; }
@@ -385,12 +389,21 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 .alumni-row .person { flex: 0 0 min(calc(var(--photo-size) + 280px), 92%); }
 
 .people + .people { margin-top: var(--people-gap); }
-.hint + .people { margin-top: 22px; }
+.hint + .people, #members + .people { margin-top: 22px; }
 
 /* Research Assistants: a grid with the name and title below each photo (room for many people) */
 .people.people-grid { grid-template-columns: repeat(auto-fill, minmax(var(--photo-size), 1fr)); }
 .people-grid .person-card { display: block; }
 .people-grid .person-card .photo { margin-bottom: 10px; }
+
+/* Phones: keep all four menu links on one row */
+@media (max-width: 640px) {
+  .menu { flex-wrap: nowrap; justify-content: space-between; width: 100%; gap: 0; }
+  .menu a { padding: 4px 6px; font-size: .85rem; }
+}
+
+/* "Lab Members" heading matches the size of other section headings like "Lab Alumni" */
+h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
@@ -424,7 +437,7 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
   --bio-photo-size: 112px;
   --hero-height: 420px;
   --hero-dim: 0;
-  --menu-icon-size: 26px;
+  --menu-icon-size: 40px;
   --slide-ratio: 16 / 9;
   --font: "Trebuchet MS", Helvetica, sans-serif;
   --heading-font: "Palatino Linotype", Palatino, "Book Antiqua", serif;
