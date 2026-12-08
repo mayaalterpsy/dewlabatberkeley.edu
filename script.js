@@ -279,7 +279,7 @@
       { v: '--quote-bar',     label: 'Gold bar beside mission statement', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
       { v: '--card-border',   label: 'Box outline thickness', kind: 'num', unit: 'px', min: 0, max: 5, step: 1 },
       { v: '--shadow-strength', label: 'Shadow under boxes', kind: 'num', unit: '', min: 0, max: 0.4, step: 0.02 },
-      { v: '--bio-width',     label: 'Bio pop-up width', kind: 'num', unit: 'px', min: 400, max: 900, step: 20 }
+      { v: '--bio-vw',        label: 'Bio pop-up size (% of screen width)', kind: 'num', unit: '', min: 40, max: 90, step: 1 }
     ]},
     { title: 'Photos', items: [
       { v: '--photo-size',    label: 'Headshot size', kind: 'num', unit: 'px', min: 120, max: 320, step: 10 },
@@ -288,7 +288,6 @@
           opt('Tall (3:4)', { '--photo-ratio': '3 / 4' }), opt('Wide (4:3)', { '--photo-ratio': '4 / 3' })] },
       { v: '--photo-focus',   label: 'Headshot crop (0% = top of photo, 100% = bottom)', kind: 'num', unit: '%', min: 0, max: 100, step: 5 },
       { v: '--hover-lift',    label: 'Headshot lift when pointed at', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
-      { v: '--bio-photo-size', label: 'Headshot size in the bio pop-up', kind: 'num', unit: 'px', min: 64, max: 220, step: 4 },
       { v: '--side-wash',     label: 'Side pictures: white fade over them', kind: 'num', unit: '', min: 0, max: 0.9, step: 0.05 },
       { v: '--side-gap',      label: 'Side pictures: space from the content', kind: 'num', unit: 'px', min: 0, max: 120, step: 4 },
       { v: '--hero-height',   label: 'Home page slideshow height', kind: 'num', unit: 'px', min: 240, max: 800, step: 20 },
