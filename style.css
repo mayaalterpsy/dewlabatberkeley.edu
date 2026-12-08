@@ -405,6 +405,16 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 /* "Lab Members" heading matches the size of other section headings like "Lab Alumni" */
 h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 
+/* Lab Alumni: name and years below the photo */
+.alumni-row .person { flex: 0 0 var(--photo-size); }
+.alumni-row .person-card { display: block; }
+.alumni-row .person-card .photo { margin-bottom: 10px; }
+
+/* Home slideshow arrows only appear when the mouse is over the slideshow (phones swipe instead) */
+.hero-show .hero-arrow { opacity: 0; transition: opacity .2s ease; }
+.hero-show:hover .hero-arrow, .hero-show .hero-arrow:focus-visible { opacity: .85; }
+@media (hover: none) { .hero-show .hero-arrow { display: none; } }
+
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
    In edit mode, press "Copy style settings", then replace everything from the
