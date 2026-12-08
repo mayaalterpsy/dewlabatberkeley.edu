@@ -146,7 +146,7 @@
     .catch(function () {});
 })();
 
-// Home page: the big title fades as you scroll, and "DEW Lab" fades in at the top left.
+// The big title fades out where it is as you scroll, while "DEW Lab" fades in at the top left.
 (function () {
   var band = document.querySelector('.title-band');
   var inner = band && band.querySelector('.title-inner');
@@ -158,9 +158,8 @@
     ticking = false;
     var p = clamp(window.scrollY / (band.offsetHeight * 0.75));
     inner.style.opacity = String(1 - p);
-    inner.style.transform = 'translate(' + (-p * 40) + 'px,' + (-p * 24) + 'px) scale(' + (1 - p * 0.2) + ')';
     var noScroll = document.documentElement.scrollHeight <= window.innerHeight + 1;
-    document.documentElement.style.setProperty('--logo-o', String(noScroll ? 1 : clamp((p - 0.35) / 0.65)));
+    document.documentElement.style.setProperty('--logo-o', String(noScroll ? 1 : p));
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
   window.addEventListener('resize', update);
