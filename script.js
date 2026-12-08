@@ -307,6 +307,8 @@
           opt('Bold', { '--heading-weight': '700' }), opt('Extra bold', { '--heading-weight': '800' })] },
       { v: '--font-size',     label: 'Text size (whole site)', kind: 'num', unit: 'px', min: 13, max: 22, step: 1 },
       { v: '--line-height',   label: 'Space between lines', kind: 'num', unit: '', min: 1.2, max: 2.2, step: 0.05 },
+      { v: '--title-base',    label: 'Home title: white text size', kind: 'num', unit: '', min: 0.8, max: 2.2, step: 0.05 },
+      { v: '--title-accent-scale', label: 'Home title: gold letters, bigger than white (1 = same)', kind: 'num', unit: '', min: 1, max: 2.2, step: 0.05 },
       { v: '--h1-size',       label: 'Page title size', kind: 'num', unit: 'rem', min: 1.4, max: 3.8, step: 0.1 },
       { v: '--h2-size',       label: 'Section heading size', kind: 'num', unit: 'rem', min: 1.1, max: 2.8, step: 0.1 },
       { v: '--menu-size',     label: 'Menu text size', kind: 'num', unit: 'rem', min: 0.8, max: 1.4, step: 0.05 },
