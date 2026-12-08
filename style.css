@@ -106,7 +106,8 @@ img { max-width: 100%; }
   color: var(--menu-text); text-decoration: none; padding: 7px 14px;
   border-radius: var(--radius-pill); font-size: var(--menu-size);
 }
-.menu a:hover { background: rgba(255,255,255,.14); color: #fff; }
+.menu a:hover { background: none; color: #fff; }
+.menu a.current:hover { color: var(--gold); }
 .menu a.current { background: none; color: var(--gold); font-weight: 600; }
 
 /* ---------- Headings and sections ---------- */
@@ -331,7 +332,9 @@ body.edit-sections section.edit-hidden { display: block; opacity: .3; }
 /* ---------- Menu icons ---------- */
 .menu a { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.2; }
 .menu a.current .menu-icon { filter: brightness(0) saturate(100%) invert(76%) sepia(78%) saturate(1450%) hue-rotate(352deg) brightness(104%) contrast(99%); }
-.menu a:hover .menu-icon { opacity: .85; }
+.menu-icon { transition: transform .18s ease; }
+.menu a:hover .menu-icon, .menu a:focus-visible .menu-icon { transform: scale(1.22); }
+@media (prefers-reduced-motion: reduce) { .menu-icon { transition: none; } }
 .menu-icon { width: var(--menu-icon-size); height: var(--menu-icon-size); object-fit: contain; flex: 0 0 auto; }
 
 /* ---------- Home page photo slideshow (behind the title) ---------- */
