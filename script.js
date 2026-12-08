@@ -59,44 +59,59 @@
       return a.localeCompare(b, undefined, { numeric: true });
     });
   }
+  // 1) Ask GitHub what is in the folder (so new uploads appear on their own).
   function fromGitHub() {
     var cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem('dewHeroList') || 'null'); } catch (e) {}
-    if (cached && Date.now() - cached.t < 300000) return Promise.resolve(cached.names);
+    try { cached = JSON.parse(sessionStorage.getItem('dewHeroList2') || 'null'); } catch (e) {}
+    if (cached && Date.now() - cached.t < 60000) return Promise.resolve(cached.names);
     return fetch('https://api.github.com/repos/' + REPO + '/contents/' + folder + '?ref=main')
       .then(function (r) { if (!r.ok) throw new Error('api'); return r.json(); })
       .then(function (items) {
         var names = clean(items.filter(function (i) { return i.type === 'file'; }).map(function (i) { return i.name; }));
-        try { sessionStorage.setItem('dewHeroList', JSON.stringify({ t: Date.now(), names: names })); } catch (e) {}
+        try { sessionStorage.setItem('dewHeroList2', JSON.stringify({ t: Date.now(), names: names })); } catch (e) {}
         return names;
       });
   }
+  // 2) If GitHub cannot be reached, use the list saved in images/slideshow/slides.json.
   function fromList() {
-    return fetch(folder + '/slides.json').then(function (r) { return r.json(); }).then(clean);
+    return fetch(folder + '/slides.json?v=' + Date.now()).then(function (r) { return r.json(); }).then(clean);
   }
 
-  fromGitHub().catch(fromList).then(function (names) {
-    if (!names || !names.length) return;
-    names.forEach(function (n, i) {
+  function slides() { return Array.prototype.slice.call(box.querySelectorAll('img')); }
+  function go(d) {
+    var s = slides();
+    if (s.length < 2) return;
+    var a = -1;
+    s.forEach(function (x, i) { if (x.classList.contains('active')) a = i; });
+    var n = (a + d + s.length) % s.length;
+    if (a >= 0) s[a].classList.remove('active');
+    s[n].classList.add('active');
+  }
+
+  // Adds the photos. A photo that cannot load is skipped. If none load, onAllFailed runs.
+  function build(names, onAllFailed) {
+    var failed = 0;
+    names.forEach(function (n) {
       var img = document.createElement('img');
       img.alt = '';
-      img.decoding = 'async';
-      if (i > 0) img.loading = 'lazy';
+      img.addEventListener('load', function () {
+        if (!box.querySelector('img.active')) img.classList.add('active');
+      });
+      img.addEventListener('error', function () {
+        img.remove();
+        failed++;
+        if (failed === names.length && onAllFailed) onAllFailed();
+      });
       img.src = folder + '/' + encodeURIComponent(n);
       box.appendChild(img);
     });
-    var imgs = box.querySelectorAll('img'), cur = 0, timer = null;
-    imgs[0].classList.add('active');
-    function go(n) {
-      imgs[cur].classList.remove('active');
-      cur = (n + imgs.length) % imgs.length;
-      imgs[cur].classList.add('active');
-    }
-    function start() { if (!reduce && imgs.length > 1) timer = setInterval(function () { go(cur + 1); }, seconds * 1000); }
-    function restart() { clearInterval(timer); start(); }
-    function step(d) { go(cur + d); restart(); }
+  }
+
+  var timer = null;
+  function start() { if (!reduce) timer = setInterval(function () { go(1); }, seconds * 1000); }
+  function step(d) { go(d); clearInterval(timer); start(); }
+  function setup() {
     var prev = hero.querySelector('.hero-arrow.prev'), next = hero.querySelector('.hero-arrow.next');
-    if (imgs.length < 2) { if (prev) prev.hidden = true; if (next) next.hidden = true; return; }
     if (prev) prev.addEventListener('click', function () { step(-1); });
     if (next) next.addEventListener('click', function () { step(1); });
     // Swipe left or right on a phone or tablet.
@@ -116,7 +131,19 @@
       step(e.key === 'ArrowLeft' ? -1 : 1);
     });
     start();
-  }).catch(function () {});
+  }
+
+  fromGitHub()
+    .then(function (names) { if (!names.length) throw new Error('empty'); return names; })
+    .catch(fromList)
+    .then(function (names) {
+      if (!names || !names.length) return;
+      build(names, function () {
+        fromList().then(function (again) { if (again.length) build(again); }).catch(function () {});
+      });
+      setup();
+    })
+    .catch(function () {});
 })();
 
 // Home page: the big title fades as you scroll, and "DEW Lab" fades in at the top left.
