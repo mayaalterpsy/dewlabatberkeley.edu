@@ -114,7 +114,9 @@ img { max-width: 100%; }
 .page-head h1 { margin: 0 0 6px; font-size: var(--h1-size); line-height: 1.2; }
 .page-head p { margin: 0; opacity: .9; max-width: 640px; }
 section { padding: var(--space-section) 0; }
-section.tint { background: var(--tint); }
+/* Shaded sections color only the page column, so side pictures stay visible */
+section.tint { background: none; padding: 0; }
+section.tint > .wrap { background: var(--tint); padding-top: var(--space-section); padding-bottom: var(--space-section); }
 h2 { margin: 0 0 8px; font-size: var(--h2-size); color: var(--navy-dark); }
 h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 720px; margin-top: 0; }
