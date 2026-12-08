@@ -279,7 +279,8 @@
       { v: '--quote-bar',     label: 'Gold bar beside mission statement', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
       { v: '--card-border',   label: 'Box outline thickness', kind: 'num', unit: 'px', min: 0, max: 5, step: 1 },
       { v: '--shadow-strength', label: 'Shadow under boxes', kind: 'num', unit: '', min: 0, max: 0.4, step: 0.02 },
-      { v: '--bio-vw',        label: 'Bio pop-up size (% of screen width)', kind: 'num', unit: '', min: 40, max: 90, step: 1 }
+      { v: '--bio-vw',        label: 'Bio pop-up size (% of screen width)', kind: 'num', unit: '', min: 40, max: 90, step: 1 },
+      { v: '--bio-photo',     label: 'Headshot size in the bio pop-up', kind: 'num', unit: 'em', min: 6, max: 24, step: 0.5 }
     ]},
     { title: 'Photos', items: [
       { v: '--photo-size',    label: 'Headshot size', kind: 'num', unit: 'px', min: 120, max: 320, step: 10 },

@@ -60,6 +60,7 @@
   --rule-height: 4px;     /* Gold underline under headings: thickness */
   --quote-bar: 5px;       /* Gold bar beside the mission statement */
   --mission-size: 1.3rem; /* Mission statement text size */
+  --bio-photo: 14em;      /* Headshot size inside the bio box (em = scales with the box) */
   --bio-vw: 67;          /* Floating bio box size, as a percent of the screen width (everything inside scales with it) */
   --bio-photo-size: 112px; /* Headshot size inside the bio box */
   --hover-lift: 3px;      /* How far a headshot rises when you point at it */
@@ -218,7 +219,7 @@ body.modal-open { overflow: hidden; }
 .bio-close:hover { background: #d6dce8; }
 .bio-head { display: flex; gap: 1.1em; align-items: center; margin-bottom: 1em; padding-right: 2em; }
 .bio-photo {
-  flex: 0 0 9.75em; width: 9.75em; height: 9.75em; border-radius: var(--photo-radius); background: var(--photo-bg);
+  flex: 0 0 var(--bio-photo); width: var(--bio-photo); height: var(--bio-photo); border-radius: var(--photo-radius); background: var(--photo-bg);
   display: flex; align-items: center; justify-content: center;
   color: var(--muted); font-size: .8em; overflow: hidden;
 }
@@ -234,7 +235,7 @@ body.modal-open { overflow: hidden; }
 .bio-links a:hover { background: var(--navy); color: #fff; }
 @media (max-width: 480px) {
   .bio-head { flex-direction: column; align-items: flex-start; }
-  .bio-photo { flex-basis: 96px; width: 96px; height: 96px; }
+  .bio-photo { flex-basis: 140px; width: 140px; height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bio-dialog[open] { animation: none; }
