@@ -436,6 +436,15 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 
 .hero-arrow, .alum-arrow, .bio-close { font-family: inherit; }
 
+/* Phones: Research Assistants match everyone else - same small photo with name and title beside it */
+@media (max-width: 640px) {
+  .people.people-grid { grid-template-columns: 1fr; }
+  .people-grid .person-card { display: grid; }
+  .people-grid .person-card .photo { margin-bottom: 0; }
+  .alum-arrow.prev { left: 4px; }
+  .alum-arrow.next { right: 4px; }
+}
+
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
    In edit mode, press "Copy style settings", then replace everything from the
