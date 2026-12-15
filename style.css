@@ -473,12 +473,12 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
   --quote-bar: 0px;
   --card-border: 1px;
   --shadow-strength: 0;
-  --bio-width: 760px;
+  --bio-vw: 48;
+  --bio-photo: 20.5em;
   --photo-size: 220px;
   --photo-ratio: 1 / 1;
   --photo-focus: 25%;
   --hover-lift: 1px;
-  --bio-photo-size: 156px;
   --side-wash: 0.7;
   --side-gap: 0px;
   --hero-height: 500px;
@@ -490,10 +490,13 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
   --heading-weight: 400;
   --font-size: 16px;
   --line-height: 1.4;
+  --title-base: 1.35;
+  --title-accent-scale: 1.5;
   --h1-size: 2.2rem;
   --h2-size: 1.6rem;
   --menu-size: 1.25rem;
   --mission-size: 1.3rem;
+  --menu-hover-grow: 1.22;
   --menu-pos: sticky;
   --head-align: center;
   --head-items: center;
