@@ -63,8 +63,8 @@
   --rule-height: 4px;     /* Gold underline under headings: thickness */
   --quote-bar: 5px;       /* Gold bar beside the mission statement */
   --mission-size: 1.3rem; /* Mission statement text size */
-  --bio-photo: 14em;      /* Headshot size inside the bio box (em = scales with the box) */
-  --bio-vw: 67;          /* Floating bio box size, as a percent of the screen width (everything inside scales with it) */
+  --bio-photo: 20em;      /* Headshot size inside the bio box (em = scales with the box) */
+  --bio-vw: 46;          /* Floating bio box size, as a percent of the screen width (everything inside scales with it) */
   --bio-photo-size: 112px; /* Headshot size inside the bio box */
   --hover-lift: 3px;      /* How far a headshot rises when you point at it */
   --font-size: 16px;      /* Base text size for the whole site */
@@ -206,15 +206,15 @@ h3 { margin: 28px 0 8px; font-size: 1.15rem; color: var(--navy-dark); }
 body.modal-open { overflow: hidden; }
 .bio-dialog {
   border: 0; padding: 0; border-radius: var(--radius-popup); background: var(--card); color: var(--ink);
-  font-size: clamp(15px, calc(var(--bio-vw) * 0.0211vw), 32px);
-  width: min(max(calc(var(--bio-vw) * 1vw), min(calc(100% - 32px), 620px)), calc(100% - 32px));
-  max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px);
+  font-size: clamp(13px, 1.05vw, 15px);
+  width: min(max(calc(var(--bio-vw) * 1vw), 460px), calc(100% - 32px));
+  max-height: min(62vh, 560px); max-height: min(62dvh, 560px);
   box-shadow: 0 24px 60px rgba(0,0,0,.35);
 }
 .bio-dialog::backdrop { background: rgba(1, 1, 51, .62); }
 .bio-dialog[open] { animation: bio-in .18s ease-out; }
 @keyframes bio-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-.bio-inner { position: relative; padding: 1.6em; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); overflow-y: auto; }
+.bio-inner { position: relative; padding: 1.6em; max-height: min(62vh, 560px); max-height: min(62dvh, 560px); overflow-y: auto; }
 .bio-close {
   position: absolute; top: .7em; right: .7em; width: 1.8em; height: 1.8em;
   border: 0; border-radius: 50%; background: #e9edf4; color: var(--ink);
@@ -237,6 +237,7 @@ body.modal-open { overflow: hidden; }
   border-radius: var(--radius-pill); text-decoration: none; font-size: .92em;
 }
 .bio-links a:hover { background: var(--navy); color: #fff; }
+@media (max-width: 760px) { .bio-dialog { font-size: 15px; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); } .bio-inner { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); } }
 @media (max-width: 480px) {
   .bio-head { flex-direction: column; align-items: flex-start; }
   .bio-photo { flex-basis: 140px; width: 140px; height: 140px; }
