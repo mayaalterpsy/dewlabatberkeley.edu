@@ -381,7 +381,10 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
   width: max(0px, calc((100% - var(--content-width)) / 2 - var(--side-gap))); }
 .side-art.left { left: 0; }
 .side-art.right { right: 0; }
-.side-art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* One photo split by the page: both sides use the same photo at double the width of a side; the left side shows its left half, the right side its right half. */
+.side-art img { position: absolute; top: 0; width: 200%; max-width: none; height: 100%; object-fit: cover; display: block; }
+.side-art.left img { left: 0; }
+.side-art.right img { right: 0; }
 .side-art::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,var(--side-wash)); }
 .side-art[hidden] { display: none; }
 
