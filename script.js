@@ -190,7 +190,7 @@
 // Side pictures: find the uploaded image (jpg, jpeg, png, or webp) or hide the space if there is none.
 (function () {
   document.querySelectorAll('.side-art img[data-base]').forEach(function (img) {
-    var base = img.getAttribute('data-base'), exts = ['jpg', 'jpeg', 'png', 'webp'], i = 0;
+    var base = img.getAttribute('data-base').replace(/\.(jpe?g|png|webp)$/i, ''), exts = ['jpg', 'jpeg', 'png', 'webp'], i = 0;
     img.addEventListener('error', function () {
       i++;
       if (i < exts.length) img.src = base + '.' + exts[i];
