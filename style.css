@@ -47,11 +47,11 @@
   --slide-ratio: 16 / 9;  /* Slideshow shape */
   --hero-height: 420px;   /* Height of the home page photo slideshow */
   --hero-dim: 0;          /* Optional darkening over the slideshow photos (0 = none, 0.8 = dark) */
-  --menu-icon-size: 40px; /* Size of the menu icons */
-  --menu-hover-grow: 1.22; /* How much a menu item (icon and text) grows when you point at it (1 = no growth, 1.5 = a lot) */
+  --menu-icon-size: 35px; /* Size of the menu icons */
+  --menu-hover-grow: 1.15; /* How much a menu item (icon and text) grows when you point at it (1 = no growth, 1.5 = a lot) */
   --side-wash: 0.55;      /* Side pictures: how much white is laid over them (0 = full color, 0.9 = very faint) */
   --side-gap: 0px;        /* Side pictures: space between them and the page content */
-  --title-base: 1.35;     /* Size of the white title text (bigger number = bigger) */
+  --title-base: 1.45;     /* Size of the white title text (bigger number = bigger) */
   --title-accent-scale: 1.5; /* How much bigger the gold letters D, E, W and the word Lab are than the white text (1 = same size) */
   --hero-pad: 48px;       /* Height of the page title banner */
   --menu-pad: 12px;       /* Height of the menu bar */
