@@ -406,7 +406,7 @@ body.fade-title .logo { opacity: var(--logo-o, 0); }
 .hint + .people, #members + .people { margin-top: 22px; }
 
 /* Research Assistants: a grid with the name and title below each photo (room for many people) */
-.people.people-grid { grid-template-columns: repeat(auto-fill, minmax(var(--photo-size), 1fr)); }
+.people.people-grid { grid-template-columns: repeat(auto-fill, var(--photo-size)); justify-content: start; } /* fixed-width columns so every headshot is the same size */
 .people-grid .person-card { display: block; }
 .people-grid .person-card .photo { margin-bottom: 10px; }
 
@@ -442,7 +442,9 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 
 /* Phones: Research Assistants match everyone else - same small photo with name and title beside it */
 @media (max-width: 640px) {
-  .people.people-grid { grid-template-columns: 1fr; }
+  .people.people-grid { grid-template-columns: 1fr; justify-content: stretch; }
+  .alumni-row .person { flex: 0 0 min(var(--photo-size), 38vw); }
+  .alum-arrow { top: calc(min(var(--photo-size), 38vw) / 2 + 10px); }
   .people-grid .person-card { display: grid; }
   .people-grid .person-card .photo { margin-bottom: 0; }
   .alum-arrow.prev { left: 4px; }
