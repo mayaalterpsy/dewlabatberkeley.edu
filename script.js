@@ -196,6 +196,11 @@
       if (i < exts.length) img.src = base + '.' + exts[i];
       else img.parentNode.hidden = true;
     });
+    img.addEventListener('load', function () {
+      if (img.parentNode.querySelector('.bg')) return;
+      var bg = document.createElement('img'); bg.className = 'bg'; bg.alt = ''; bg.src = img.currentSrc || img.src;
+      img.parentNode.insertBefore(bg, img);
+    });
     img.src = base + '.' + exts[0];
   });
 })();
