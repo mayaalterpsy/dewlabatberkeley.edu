@@ -317,6 +317,8 @@
       { v: '--hover-lift',    label: 'Headshot lift when pointed at', kind: 'num', unit: 'px', min: 0, max: 14, step: 1 },
       { v: '--side-wash',     label: 'Side pictures: white fade over them', kind: 'num', unit: '', min: 0, max: 0.9, step: 0.05 },
       { v: '--side-gap',      label: 'Side pictures: space from the content', kind: 'num', unit: 'px', min: 0, max: 120, step: 4 },
+      { v: '--side-focus-x',  label: 'Side pictures: slide the photo left/right', kind: 'num', unit: '%', min: 0, max: 100, step: 5 },
+      { v: '--side-focus-y',  label: 'Side pictures: slide the photo up/down', kind: 'num', unit: '%', min: 0, max: 100, step: 5 },
       { v: '--hero-height',   label: 'Home page slideshow height', kind: 'num', unit: 'px', min: 240, max: 800, step: 20 },
       { v: '--hero-dim',      label: 'Optional darkening over slideshow photos', kind: 'num', unit: '', min: 0, max: 0.8, step: 0.05 },
       { v: '--menu-icon-size', label: 'Menu icon size', kind: 'num', unit: 'px', min: 16, max: 48, step: 2 },
