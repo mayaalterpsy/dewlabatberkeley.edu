@@ -244,6 +244,45 @@
   });
 })();
 
+// Gallery: click a picture to see it larger with its description. Arrow keys / buttons go to the next picture.
+(function () {
+  var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  if (!items.length || typeof HTMLDialogElement === 'undefined') return;
+  var dlg = document.createElement('dialog');
+  dlg.className = 'g-lightbox';
+  dlg.setAttribute('aria-label', 'Picture viewer');
+  dlg.innerHTML = '<div class="g-lb-inner">' +
+    '<button type="button" class="g-lb-close" aria-label="Close">&times;</button>' +
+    '<button type="button" class="g-lb-nav prev" aria-label="Previous picture">&#8249;</button>' +
+    '<button type="button" class="g-lb-nav next" aria-label="Next picture">&#8250;</button>' +
+    '<div class="g-lb-img"><img alt=""></div>' +
+    '<div class="g-lb-text"><p class="g-lb-count"></p><p class="g-lb-desc"></p></div></div>';
+  document.body.appendChild(dlg);
+  var img = dlg.querySelector('.g-lb-img img'), desc = dlg.querySelector('.g-lb-desc'), count = dlg.querySelector('.g-lb-count');
+  var cur = 0;
+  function show(n) {
+    cur = (n + items.length) % items.length;
+    var src = items[cur].querySelector('img'), cap = items[cur].querySelector('figcaption');
+    img.src = src.currentSrc || src.src; img.alt = src.alt;
+    desc.textContent = cap ? cap.textContent.trim() : '';
+    count.textContent = (cur + 1) + ' of ' + items.length;
+  }
+  items.forEach(function (it, i) {
+    it.querySelector('.g-thumb').addEventListener('click', function () {
+      show(i); dlg.showModal(); document.body.classList.add('modal-open');
+    });
+  });
+  dlg.querySelector('.g-lb-close').addEventListener('click', function () { dlg.close(); });
+  dlg.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });
+  dlg.querySelector('.next').addEventListener('click', function () { show(cur + 1); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', function () { document.body.classList.remove('modal-open'); });
+})();
+
 // ---------------------------------------------------------------------
 // EDIT MODE
 // Add ?edit to the end of any page address (for example about.html?edit)

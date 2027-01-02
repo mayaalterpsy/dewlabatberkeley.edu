@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Food | The DEW Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <a class="logo" href="index.html">DEW Lab</a>
+      <nav class="menu" aria-label="Main">
+        <a href="index.html"><img class="menu-icon" src="images/icons/home.png" alt=""><span>Home</span></a>
+        <a href="about.html"><img class="menu-icon" src="images/icons/about.png" alt=""><span>About Us</span></a>
+        <a href="work.html"><img class="menu-icon" src="images/icons/work.png" alt=""><span>Our Work</span></a>
+        <a href="gallery.html" class="current"><img class="menu-icon" src="images/icons/gallery.png" alt=""><span>Gallery</span></a>
+        <a href="thanks.html"><img class="menu-icon" src="images/icons/thanks.png" alt=""><span>Thanks</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="title-band">
+    <div class="wrap">
+      <div class="title-inner">
+        <h1><span class="ac">D</span>rawing and <span class="ac">E</span>arly <span class="ac">W</span>riting <span class="ac">Lab</span></h1>
+      </div>
+    </div>
+  </div>
+
+  <section class="page-intro">
+    <div class="wrap">
+      <h2>Food</h2>
+      <hr class="rule">
+      <p class="lead">Fruit, snacks, meals and favorite treats.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="g-back"><a href="gallery.html">&larr; Back to Gallery</a></p>
+
+      <!--
+        TO ADD A PICTURE: copy one whole <figure class="g-item"> block below and paste it after the last one.
+        Upload the picture to images/gallery/food/ and change the file name in src="...", the alt text,
+        and the description between <figcaption> and </figcaption>. The description shows when you click the picture.
+      -->
+      <div class="g-grid">
+        <figure class="g-item">
+          <button type="button" class="g-thumb" aria-label="Open picture 1 larger"><img src="images/gallery/food/1.jpg" alt="Food drawing 1" loading="lazy"></button>
+          <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+        </figure>
+        <figure class="g-item">
+          <button type="button" class="g-thumb" aria-label="Open picture 2 larger"><img src="images/gallery/food/2.jpg" alt="Food drawing 2" loading="lazy"></button>
+          <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+        </figure>
+        <figure class="g-item">
+          <button type="button" class="g-thumb" aria-label="Open picture 3 larger"><img src="images/gallery/food/3.jpg" alt="Food drawing 3" loading="lazy"></button>
+          <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+        </figure>
+        <figure class="g-item">
+          <button type="button" class="g-thumb" aria-label="Open picture 4 larger"><img src="images/gallery/food/4.jpg" alt="Food drawing 4" loading="lazy"></button>
+          <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+        </figure>
+        <figure class="g-item">
+          <button type="button" class="g-thumb" aria-label="Open picture 5 larger"><img src="images/gallery/food/5.jpg" alt="Food drawing 5" loading="lazy"></button>
+          <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+        </figure>
+        <figure class="g-item">
+          <button type="button" class="g-thumb" aria-label="Open picture 6 larger"><img src="images/gallery/food/6.jpg" alt="Food drawing 6" loading="lazy"></button>
+          <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+        </figure>
+      </div>
+
+      <p class="g-others">See also:
+        <a href="gallery-human-figures.html">Human Figures</a> &middot;
+        <a href="gallery-early-writing.html">Early Writing</a> &middot;
+        <a href="gallery-animals.html">Animals</a> &middot;
+        <a href="gallery-mazes-maps.html">Mazes / Maps</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      &copy; 2026 The DEW Lab, UC Berkeley. Last updated January 2027.
+    </div>
+  </footer>
+
+  <!-- Side picture: ONE photo that the page cuts in half. The left half shows on the left of the page and the right half on the right,
+       so nothing in the photo is lost. To change it, upload your own picture to images/sides named gallery.jpg
+       (.png, .jpeg and .webp also work). A wide picture (about 2400 pixels across) works best. -->
+  <div class="side-art left" aria-hidden="true"><img data-base="images/sides/gallery" alt=""></div>
+  <div class="side-art right" aria-hidden="true"><img data-base="images/sides/gallery" alt=""></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

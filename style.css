@@ -458,6 +458,40 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 .article-icon.has-logo:hover { background: #fff; border-color: var(--navy); }
 .article-icon.has-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
+/* Logo icon with no box or border around it (the Frontiers for Young Minds article): same size as the Elsevier icon above it */
+.article-icon.has-logo.bare { background: none; border: 0; }
+.article-icon.has-logo.bare:hover { background: none; }
+
+/* ---------- Gallery ---------- */
+.g-peeks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 20px; }
+.g-peek { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--photo-radius); background: var(--photo-bg); }
+.g-peek img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+.g-peek:hover img { transform: scale(1.05); }
+.g-back, .g-others { margin: 0 0 18px; }
+.g-others { margin: 28px 0 0; color: var(--muted); }
+.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--people-gap); }
+.g-item { margin: 0; }
+.g-item figcaption { display: none; }
+.g-thumb { display: block; width: 100%; padding: 0; border: 0; background: var(--photo-bg); cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--photo-radius); }
+.g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+.g-thumb:hover img, .g-thumb:focus-visible img { transform: scale(1.05); }
+.g-thumb:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.g-lightbox { border: 0; padding: 0; background: var(--card); color: var(--ink); border-radius: var(--radius-popup); width: min(94vw, 980px); max-height: 94vh; max-height: 94dvh; box-shadow: 0 24px 60px rgba(0,0,0,.4); overflow: hidden; }
+.g-lightbox::backdrop { background: rgba(1, 1, 51, .78); }
+.g-lightbox[open] { animation: bio-in .18s ease-out; }
+.g-lb-inner { position: relative; display: flex; flex-direction: column; max-height: 94vh; max-height: 94dvh; }
+.g-lb-img { background: #0b0d14; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.g-lb-img img { display: block; max-width: 100%; max-height: 72vh; max-height: 72dvh; object-fit: contain; }
+.g-lb-text { padding: 14px 20px 18px; overflow-y: auto; }
+.g-lb-text p { margin: 0; }
+.g-lb-count { color: var(--muted); font-size: .85rem; margin-bottom: 4px !important; }
+.g-lb-close, .g-lb-nav { position: absolute; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #000; cursor: pointer; font-family: inherit; line-height: 1; }
+.g-lb-close { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 1.6rem; z-index: 2; }
+.g-lb-nav { top: 36%; width: 42px; height: 42px; font-size: 1.8rem; z-index: 2; }
+.g-lb-nav.prev { left: 10px; } .g-lb-nav.next { right: 10px; }
+.g-lb-close:hover, .g-lb-nav:hover { background: #fff; }
+@media (max-width: 640px) { .g-peeks { grid-template-columns: repeat(3, 1fr); gap: 8px; } .g-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.
    In edit mode, press "Copy style settings", then replace everything from the
