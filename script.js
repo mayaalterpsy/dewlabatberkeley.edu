@@ -244,33 +244,44 @@
   });
 })();
 
-// Gallery: click a picture to see it larger with its description. Arrow keys / buttons go to the next picture.
+// Gallery: choose a group to open its pictures in a pop-up (like the headshot pop-ups), then click through with the arrows.
 (function () {
-  var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
-  if (!items.length || typeof HTMLDialogElement === 'undefined') return;
+  var cats = document.querySelectorAll('.g-cat');
+  if (!cats.length || typeof HTMLDialogElement === 'undefined') return;
   var dlg = document.createElement('dialog');
   dlg.className = 'g-lightbox';
-  dlg.setAttribute('aria-label', 'Picture viewer');
+  dlg.setAttribute('aria-labelledby', 'g-lb-title');
   dlg.innerHTML = '<div class="g-lb-inner">' +
     '<button type="button" class="g-lb-close" aria-label="Close">&times;</button>' +
+    '<h3 class="g-lb-title" id="g-lb-title"></h3>' +
+    '<div class="g-lb-stage">' +
     '<button type="button" class="g-lb-nav prev" aria-label="Previous picture">&#8249;</button>' +
     '<button type="button" class="g-lb-nav next" aria-label="Next picture">&#8250;</button>' +
-    '<div class="g-lb-img"><img alt=""></div>' +
-    '<div class="g-lb-text"><p class="g-lb-count"></p><p class="g-lb-desc"></p></div></div>';
+    '<div class="g-lb-img"><img alt=""></div></div>' +
+    '<p class="g-lb-desc"></p></div>';
   document.body.appendChild(dlg);
-  var img = dlg.querySelector('.g-lb-img img'), desc = dlg.querySelector('.g-lb-desc'), count = dlg.querySelector('.g-lb-count');
-  var cur = 0;
+  var title = dlg.querySelector('.g-lb-title'), img = dlg.querySelector('.g-lb-img img'), desc = dlg.querySelector('.g-lb-desc');
+  var items = [], cur = 0, name = '';
   function show(n) {
     cur = (n + items.length) % items.length;
-    var src = items[cur].querySelector('img'), cap = items[cur].querySelector('figcaption');
-    img.src = src.currentSrc || src.src; img.alt = src.alt;
+    var f = items[cur], pic = f.querySelector('img'), cap = f.querySelector('figcaption');
+    img.src = pic.getAttribute('src'); img.alt = pic.alt;
     desc.textContent = cap ? cap.textContent.trim() : '';
-    count.textContent = (cur + 1) + ' of ' + items.length;
+    title.innerHTML = '';
+    title.appendChild(document.createTextNode(name));
+    var c = document.createElement('span'); c.className = 'g-lb-count'; c.textContent = (cur + 1) + ' of ' + items.length;
+    title.appendChild(c);
+    dlg.querySelector('.prev').hidden = dlg.querySelector('.next').hidden = items.length < 2;
   }
-  items.forEach(function (it, i) {
-    it.querySelector('.g-thumb').addEventListener('click', function () {
-      show(i); dlg.showModal(); document.body.classList.add('modal-open');
-    });
+  cats.forEach(function (cat) {
+    function open() {
+      items = Array.prototype.slice.call(cat.querySelectorAll('.g-data figure'));
+      if (!items.length) return;
+      name = cat.querySelector('h3').textContent;
+      show(0); dlg.showModal(); document.body.classList.add('modal-open');
+    }
+    cat.querySelector('.g-cat-img').addEventListener('click', open);
+    cat.querySelector('.g-open').addEventListener('click', open);
   });
   dlg.querySelector('.g-lb-close').addEventListener('click', function () { dlg.close(); });
   dlg.querySelector('.prev').addEventListener('click', function () { show(cur - 1); });

@@ -47,6 +47,7 @@
   --slide-ratio: 16 / 9;  /* Slideshow shape */
   --hero-height: 420px;   /* Height of the home page photo slideshow */
   --hero-dim: 0;          /* Optional darkening over the slideshow photos (0 = none, 0.8 = dark) */
+  --gallery-thumb: 260px; /* Gallery page: width of the sample picture beside each group (bigger number = bigger picture) */
   --menu-icon-size: 35px; /* Size of the menu icons */
   --menu-hover-grow: 1.15; /* How much a menu item (icon and text) grows when you point at it (1 = no growth, 1.5 = a lot) */
   --side-wash: 0.55;      /* Side pictures: how much white is laid over them (0 = full color, 0.9 = very faint) */
@@ -463,34 +464,33 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 .article-icon.has-logo.bare:hover { background: none; }
 
 /* ---------- Gallery ---------- */
-.g-peeks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 18px 0 20px; }
-.g-peek { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--photo-radius); background: var(--photo-bg); }
-.g-peek img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
-.g-peek:hover img { transform: scale(1.05); }
-.g-back, .g-others { margin: 0 0 18px; }
-.g-others { margin: 28px 0 0; color: var(--muted); }
-.g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--people-gap); }
-.g-item { margin: 0; }
-.g-item figcaption { display: none; }
-.g-thumb { display: block; width: 100%; padding: 0; border: 0; background: var(--photo-bg); cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--photo-radius); }
-.g-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
-.g-thumb:hover img, .g-thumb:focus-visible img { transform: scale(1.05); }
-.g-thumb:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.g-lightbox { border: 0; padding: 0; background: var(--card); color: var(--ink); border-radius: var(--radius-popup); width: min(94vw, 980px); max-height: 94vh; max-height: 94dvh; box-shadow: 0 24px 60px rgba(0,0,0,.4); overflow: hidden; }
-.g-lightbox::backdrop { background: rgba(1, 1, 51, .78); }
+.g-cat { display: flex; gap: 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
+.g-cat:first-of-type { border-top: 0; }
+.g-cat-img { flex: 0 0 var(--gallery-thumb); width: var(--gallery-thumb); padding: 0; border: 0; background: var(--photo-bg); cursor: pointer; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--photo-radius); }
+.g-cat-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
+.g-cat-img:hover img, .g-cat-img:focus-visible img { transform: scale(1.05); }
+.g-cat-img:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.g-cat-text h3 { margin: 0 0 8px; font-size: 1.5rem; font-weight: 400; }
+.g-cat-text p { margin: 0 0 16px; max-width: 480px; color: var(--muted); }
+.g-cat-text .btn { border: 0; cursor: pointer; font-family: inherit; font-size: inherit; }
+.g-data { display: none; }
+/* The pop-up that floats over the faded page, like the headshot pop-ups */
+.g-lightbox { border: 0; padding: 0; background: var(--card); color: var(--ink); border-radius: var(--radius-popup); width: min(calc(100% - 32px), 820px); max-height: calc(100dvh - 32px); box-shadow: 0 24px 60px rgba(0,0,0,.35); overflow: hidden; }
+.g-lightbox::backdrop { background: rgba(1, 1, 51, .62); }
 .g-lightbox[open] { animation: bio-in .18s ease-out; }
-.g-lb-inner { position: relative; display: flex; flex-direction: column; max-height: 94vh; max-height: 94dvh; }
-.g-lb-img { background: #0b0d14; display: flex; align-items: center; justify-content: center; min-height: 0; }
-.g-lb-img img { display: block; max-width: 100%; max-height: 72vh; max-height: 72dvh; object-fit: contain; }
-.g-lb-text { padding: 14px 20px 18px; overflow-y: auto; }
-.g-lb-text p { margin: 0; }
-.g-lb-count { color: var(--muted); font-size: .85rem; margin-bottom: 4px !important; }
-.g-lb-close, .g-lb-nav { position: absolute; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: #000; cursor: pointer; font-family: inherit; line-height: 1; }
-.g-lb-close { top: 10px; right: 10px; width: 38px; height: 38px; font-size: 1.6rem; z-index: 2; }
-.g-lb-nav { top: 36%; width: 42px; height: 42px; font-size: 1.8rem; z-index: 2; }
+.g-lb-inner { position: relative; padding: 1.2em 1.4em 1.4em; max-height: calc(100dvh - 32px); overflow-y: auto; }
+.g-lb-title { margin: 0 2.4em .7em 0; font-size: 1.3rem; font-weight: 600; }
+.g-lb-count { color: var(--muted); font-size: .88rem; font-weight: 400; margin-left: .5em; }
+.g-lb-stage { position: relative; }
+.g-lb-img { background: var(--photo-bg); border-radius: var(--photo-radius); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.g-lb-img img { display: block; max-width: 100%; max-height: min(56dvh, 520px); object-fit: contain; }
+.g-lb-desc { margin: .9em 0 0; }
+.g-lb-close, .g-lb-nav { position: absolute; border: 0; border-radius: 50%; background: #e9edf4; color: var(--ink); cursor: pointer; font-family: inherit; line-height: 1; }
+.g-lb-close { top: .8em; right: .8em; width: 1.8em; height: 1.8em; font-size: 1.5em; }
+.g-lb-nav { top: 50%; transform: translateY(-50%); width: 42px; height: 42px; font-size: 1.8rem; background: rgba(255,255,255,.92); box-shadow: 0 2px 8px rgba(0,0,0,.25); }
 .g-lb-nav.prev { left: 10px; } .g-lb-nav.next { right: 10px; }
-.g-lb-close:hover, .g-lb-nav:hover { background: #fff; }
-@media (max-width: 640px) { .g-peeks { grid-template-columns: repeat(3, 1fr); gap: 8px; } .g-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+.g-lb-close:hover, .g-lb-nav:hover { background: #d6dce8; }
+@media (max-width: 640px) { .g-cat { gap: 16px; } .g-cat-img { flex-basis: 38%; width: 38%; } .g-cat-text h3 { font-size: 1.2rem; } .g-cat-text p { font-size: .92rem; margin-bottom: 10px; } .g-cat-text .btn { padding: 8px 14px; font-size: .88rem; } }
 
 /* =====================================================================
    MY SETTINGS - paste your edit-mode settings here.

@@ -33,62 +33,197 @@
     <div class="wrap">
       <h2>Gallery</h2>
       <hr class="rule">
-      <p class="lead">Children’s drawings from our studies, sorted by what they drew. Scroll down to see each group, then choose “See all” to open its gallery.</p>
+      <p class="lead">Children’s drawings from our studies, sorted by what they drew. Choose a group to open its pictures, then use the arrows to click through them.</p>
     </div>
   </section>
 
-  <section id="human-figures" class="tint">
+  <section>
     <div class="wrap">
-      <h2>Human Figures</h2>
-      <hr class="rule">
-      <p>Drawings of people: children’s portraits, self-portraits and figures of family and friends.</p>
-      <div class="g-peeks"><a class="g-peek" href="gallery-human-figures.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/human-figures/1.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-human-figures.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/human-figures/2.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-human-figures.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/human-figures/3.jpg" alt="" loading="lazy"></a></div>
-      <a class="btn" href="gallery-human-figures.html">See all human figures &rarr;</a>
+      <!--
+        TO EDIT A GROUP: change the title, the description and the small sample picture (the picture shown in this list) in its block below.
+        The pictures inside the pop-up are the <figure> blocks in the hidden <div class="g-data">.
+        TO ADD A PICTURE TO A POP-UP: copy one whole <figure> block, paste it after the last <figure> in that group,
+        and change the file name in src="...", the alt text, and the description between <figcaption> and </figcaption>.
+        Upload pictures to images/gallery/<group name>/.
+        TO ADD A GROUP: copy one whole <article class="g-cat"> block and paste it after the last one.
+      -->
+
+      <article class="g-cat" id="human-figures">
+        <button type="button" class="g-cat-img" aria-label="Open Human figures"><img src="images/gallery/human-figures/1.jpg" alt="Sample of human figures" loading="lazy"></button>
+        <div class="g-cat-text">
+          <h3>Human figures</h3>
+          <p>Drawings resembling human forms like family members, selves, teachers, and friends</p>
+          <button type="button" class="btn g-open">Explore human figures</button>
+        </div>
+        <div class="g-data" hidden>
+          <figure>
+            <img src="images/gallery/human-figures/1.jpg" alt="Human figures drawing 1">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/human-figures/2.jpg" alt="Human figures drawing 2">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/human-figures/3.jpg" alt="Human figures drawing 3">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/human-figures/4.jpg" alt="Human figures drawing 4">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/human-figures/5.jpg" alt="Human figures drawing 5">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/human-figures/6.jpg" alt="Human figures drawing 6">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="g-cat" id="early-writing">
+        <button type="button" class="g-cat-img" aria-label="Open Early writing"><img src="images/gallery/early-writing/1.jpg" alt="Sample of early writing" loading="lazy"></button>
+        <div class="g-cat-text">
+          <h3>Early writing</h3>
+          <p>Early mark making like letters, numbers, characters</p>
+          <button type="button" class="btn g-open">Explore early writing</button>
+        </div>
+        <div class="g-data" hidden>
+          <figure>
+            <img src="images/gallery/early-writing/1.jpg" alt="Early writing drawing 1">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/early-writing/2.jpg" alt="Early writing drawing 2">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/early-writing/3.jpg" alt="Early writing drawing 3">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/early-writing/4.jpg" alt="Early writing drawing 4">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/early-writing/5.jpg" alt="Early writing drawing 5">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/early-writing/6.jpg" alt="Early writing drawing 6">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="g-cat" id="animals">
+        <button type="button" class="g-cat-img" aria-label="Open Animals"><img src="images/gallery/animals/1.jpg" alt="Sample of animals" loading="lazy"></button>
+        <div class="g-cat-text">
+          <h3>Animals</h3>
+          <p>Pets, zoo animals and imaginary creatures drawn by the children</p>
+          <button type="button" class="btn g-open">Explore animals</button>
+        </div>
+        <div class="g-data" hidden>
+          <figure>
+            <img src="images/gallery/animals/1.jpg" alt="Animals drawing 1">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/animals/2.jpg" alt="Animals drawing 2">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/animals/3.jpg" alt="Animals drawing 3">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/animals/4.jpg" alt="Animals drawing 4">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/animals/5.jpg" alt="Animals drawing 5">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/animals/6.jpg" alt="Animals drawing 6">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="g-cat" id="mazes-maps">
+        <button type="button" class="g-cat-img" aria-label="Open Mazes / maps"><img src="images/gallery/mazes-maps/1.jpg" alt="Sample of mazes / maps" loading="lazy"></button>
+        <div class="g-cat-text">
+          <h3>Mazes / maps</h3>
+          <p>Paths, mazes, maps of home and school, and other drawings of places</p>
+          <button type="button" class="btn g-open">Explore mazes / maps</button>
+        </div>
+        <div class="g-data" hidden>
+          <figure>
+            <img src="images/gallery/mazes-maps/1.jpg" alt="Mazes / maps drawing 1">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/mazes-maps/2.jpg" alt="Mazes / maps drawing 2">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/mazes-maps/3.jpg" alt="Mazes / maps drawing 3">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/mazes-maps/4.jpg" alt="Mazes / maps drawing 4">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/mazes-maps/5.jpg" alt="Mazes / maps drawing 5">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/mazes-maps/6.jpg" alt="Mazes / maps drawing 6">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="g-cat" id="food">
+        <button type="button" class="g-cat-img" aria-label="Open Food"><img src="images/gallery/food/1.jpg" alt="Sample of food" loading="lazy"></button>
+        <div class="g-cat-text">
+          <h3>Food</h3>
+          <p>Fruit, snacks, meals and favorite treats</p>
+          <button type="button" class="btn g-open">Explore food</button>
+        </div>
+        <div class="g-data" hidden>
+          <figure>
+            <img src="images/gallery/food/1.jpg" alt="Food drawing 1">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/food/2.jpg" alt="Food drawing 2">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/food/3.jpg" alt="Food drawing 3">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/food/4.jpg" alt="Food drawing 4">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/food/5.jpg" alt="Food drawing 5">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+          <figure>
+            <img src="images/gallery/food/6.jpg" alt="Food drawing 6">
+            <figcaption>[Description of this drawing: who drew it, their age, and what it shows.]</figcaption>
+          </figure>
+        </div>
+      </article>
     </div>
   </section>
-
-  <section id="early-writing">
-    <div class="wrap">
-      <h2>Early Writing</h2>
-      <hr class="rule">
-      <p>Scribbles, letter-like forms and first attempts at writing names and words.</p>
-      <div class="g-peeks"><a class="g-peek" href="gallery-early-writing.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/early-writing/1.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-early-writing.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/early-writing/2.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-early-writing.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/early-writing/3.jpg" alt="" loading="lazy"></a></div>
-      <a class="btn" href="gallery-early-writing.html">See all early writing &rarr;</a>
-    </div>
-  </section>
-
-  <section id="animals" class="tint">
-    <div class="wrap">
-      <h2>Animals</h2>
-      <hr class="rule">
-      <p>Pets, zoo animals and imaginary creatures drawn by the children.</p>
-      <div class="g-peeks"><a class="g-peek" href="gallery-animals.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/animals/1.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-animals.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/animals/2.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-animals.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/animals/3.jpg" alt="" loading="lazy"></a></div>
-      <a class="btn" href="gallery-animals.html">See all animals &rarr;</a>
-    </div>
-  </section>
-
-  <section id="mazes-maps">
-    <div class="wrap">
-      <h2>Mazes / Maps</h2>
-      <hr class="rule">
-      <p>Paths, mazes, maps of home and school, and other drawings of places.</p>
-      <div class="g-peeks"><a class="g-peek" href="gallery-mazes-maps.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/mazes-maps/1.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-mazes-maps.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/mazes-maps/2.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-mazes-maps.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/mazes-maps/3.jpg" alt="" loading="lazy"></a></div>
-      <a class="btn" href="gallery-mazes-maps.html">See all mazes / maps &rarr;</a>
-    </div>
-  </section>
-
-  <section id="food" class="tint">
-    <div class="wrap">
-      <h2>Food</h2>
-      <hr class="rule">
-      <p>Fruit, snacks, meals and favorite treats.</p>
-      <div class="g-peeks"><a class="g-peek" href="gallery-food.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/food/1.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-food.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/food/2.jpg" alt="" loading="lazy"></a><a class="g-peek" href="gallery-food.html" tabindex="-1" aria-hidden="true"><img src="images/gallery/food/3.jpg" alt="" loading="lazy"></a></div>
-      <a class="btn" href="gallery-food.html">See all food &rarr;</a>
-    </div>
-  </section>
-
-  <!-- To add or rename a category: copy one whole <section> above, change its id, title, text, picture names and the gallery-....html link,
-       then copy one of the gallery-....html pages to make its page and add the same page to the menu of every page if you want. -->
 
   <footer>
     <div class="wrap">
