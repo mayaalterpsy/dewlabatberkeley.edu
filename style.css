@@ -66,6 +66,7 @@
   --rule-height: 4px;     /* Gold underline under headings: thickness */
   --quote-bar: 5px;       /* Gold bar beside the mission statement */
   --mission-size: 1.3rem; /* Mission statement text size */
+  --feature-width: 760px; /* Home page picture with a description: how wide it is */
   --mission-width: var(--content-width); /* Mission statement width (the full page width by default; try 760px for a narrower column) */
   --bio-photo: 20em;      /* Headshot size inside the bio box (em = scales with the box) */
   --bio-vw: 46;          /* Floating bio box size, as a percent of the screen width (everything inside scales with it) */
@@ -463,6 +464,11 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
 /* Logo icon with no box or border around it (the Frontiers for Young Minds article): same size as the Elsevier icon above it */
 .article-icon.has-logo.bare { background: none; border: 0; }
 .article-icon.has-logo.bare:hover { background: none; }
+
+/* Home page: one picture with a description under it */
+.feature { margin: 0 auto; max-width: var(--feature-width); }
+.feature img { width: 100%; height: auto; display: block; border-radius: var(--radius-card); }
+.feature figcaption { margin-top: 12px; color: var(--muted); font-size: .98rem; line-height: 1.5; }
 
 /* ---------- Gallery ---------- */
 .g-cat { display: flex; gap: 32px; align-items: center; padding: 26px 0; border-top: 1px solid var(--line); }
