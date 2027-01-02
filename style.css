@@ -66,7 +66,7 @@
   --rule-height: 4px;     /* Gold underline under headings: thickness */
   --quote-bar: 5px;       /* Gold bar beside the mission statement */
   --mission-size: 1.3rem; /* Mission statement text size */
-  --feature-width: 760px; /* Home page picture with a description: how wide it is */
+  --feature-width: 600px; /* Home page picture with a description: how wide it is */
   --mission-width: var(--content-width); /* Mission statement width (the full page width by default; try 760px for a narrower column) */
   --bio-photo: 20em;      /* Headshot size inside the bio box (em = scales with the box) */
   --bio-vw: 46;          /* Floating bio box size, as a percent of the screen width (everything inside scales with it) */
