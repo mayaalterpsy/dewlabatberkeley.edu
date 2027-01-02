@@ -456,6 +456,15 @@ h3#members { font-size: var(--h2-size); margin: 0 0 8px; }
   .alum-arrow.next { right: 4px; }
 }
 
+/* The whole article box is clickable: the icon's link stretches over the entire box (text, icon and empty space) */
+.articles li { position: relative; cursor: pointer; transition: box-shadow .15s ease, border-color .15s ease; }
+.articles li:hover { border-color: var(--navy); box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.articles li:focus-within { outline: 3px solid var(--gold); outline-offset: 2px; }
+.articles li .article-icon { position: static; }
+.articles li .article-icon::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.articles li .article-icon:focus-visible { outline: none; }
+.articles li:hover .title { text-decoration: underline; }
+
 /* Article icon that is a journal logo (a picture) instead of the white page symbol */
 .article-icon.has-logo { width: 56px; height: 62px; padding: 4px; background: none; border: 0; }
 .article-icon.has-logo:hover { background: none; }
